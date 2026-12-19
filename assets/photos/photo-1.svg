@@ -23,5 +23,5 @@
     <circle cx="200" cy="250" r="92"/>
     <circle cx="200" cy="250" r="106" stroke-dasharray="2 8"/>
   </g>
-  <text x="200" y="262" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="34" fill="#4f664d">our photo</text>
+  <text x="200" y="262" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="34" fill="#4f664d">add your photo</text>
 </svg>

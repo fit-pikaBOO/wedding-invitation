@@ -6,9 +6,9 @@
 
 window.WEDDING_CONFIG = {
   couple: {
-    a: "Jhet",
-    b: "Partner",
-    monogram: "J & P"
+    a: "Partner One", // TBD — replace with real name
+    b: "Partner Two", // TBD — replace with real name
+    monogram: "TBD" // TBD — e.g. "J & P"
   },
 
   /* Shown on the envelope and at the top of the letter */
@@ -18,24 +18,24 @@ window.WEDDING_CONFIG = {
 
   /* ISO date + time (24h). Used for the date text and the countdown. */
   date: {
-    iso: "2027-01-10T16:00:00+08:00",
+    iso: "2027-01-10T00:00:00+08:00",
     displayDate: "Sunday, the Tenth of January",
     displayYear: "Two Thousand Twenty-Seven",
-    displayTime: "Four o'clock in the afternoon",
-    timeNote: "Ceremony at 4:00 PM · Please arrive by 3:30 PM"
+    displayTime: "Time to be announced", // TBD
+    timeNote: "Ceremony time to be announced" // TBD
   },
 
   venue: {
     name: "Lemuria Fine Dining",
-    address: "Address to be announced",
-    city: "Metro Manila",
-    mapUrl: ""
+    address: "Address TBD", // TBD
+    city: "", // TBD
+    mapUrl: "" // optional Google Maps link
   },
 
   dressCode: {
     line: "Dress Code",
-    value: "Garden formal — soft tones welcome",
-    note: "Venue is indoors and air-conditioned."
+    value: "Dress code TBD", // TBD
+    note: "Details will be shared soon."
   },
 
   /* A short personal note on the letter */
@@ -43,15 +43,15 @@ window.WEDDING_CONFIG = {
     "We are gathering a small circle of the people we love most for an intimate evening of good food, laughter and promises. It would mean the world to us to have you there.",
 
   /* RSVP deadline text shown on the RSVP card */
-  rsvpDeadline: "Kindly respond by December 20, 2026",
+  rsvpDeadline: "Kindly respond by [RSVP deadline TBD]",
 
   /* Photos: 4–8 items. Put real images in assets/photos/ and list them here.
      Caption is shown on the polaroid. */
   photos: [
-    { src: "assets/photos/photo-1.svg", caption: "where it began" },
-    { src: "assets/photos/photo-2.svg", caption: "our little adventures" },
-    { src: "assets/photos/photo-3.svg", caption: "the proposal" },
-    { src: "assets/photos/photo-4.svg", caption: "soon: forever" }
+    { src: "assets/photos/photo-1.svg", caption: "photo 1 — add yours" },
+    { src: "assets/photos/photo-2.svg", caption: "photo 2 — add yours" },
+    { src: "assets/photos/photo-3.svg", caption: "photo 3 — add yours" },
+    { src: "assets/photos/photo-4.svg", caption: "photo 4 — add yours" }
   ],
 
   /* RSVP backend.
