@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Great+Vibes&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/styles.css?v=2" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=3" />
 </head>
 <body class="is-closed">
 
@@ -140,6 +140,22 @@
       </div>
     </section>
 
+    <!-- Palette -->
+    <section id="palette" class="section palette-section">
+      <div class="section-head reveal">
+        <p class="eyebrow">What to wear</p>
+        <h3 class="section-title">Dress Code &amp; Palette</h3>
+        <p class="palette-intro">
+          Semi-formal · smart casual. <strong>Olive green</strong> is our colour, with three
+          complementary shades chosen for Lemuria's warm, old-world glow. Pick one and wear it your way.
+        </p>
+      </div>
+      <div class="palette-grid" id="paletteGrid"></div>
+      <p class="palette-venue-note reveal">
+        Lemuria's dress code: no shorts, slippers, tank tops, baseball caps or crew-neck T-shirts.
+      </p>
+    </section>
+
     <!-- RSVP -->
     <section id="rsvp" class="section rsvp-section">
       <div class="rsvp-card reveal">
@@ -147,6 +163,11 @@
           <p class="eyebrow">Will you join us?</p>
           <h3 class="section-title">RSVP</h3>
           <p class="rsvp-deadline" data-bind="rsvpDeadline"></p>
+        </div>
+
+        <div class="rsvp-gate" id="rsvpGate" hidden>
+          <p class="rsvp-gate-title">Your reply is tied to your personal invitation.</p>
+          <p class="rsvp-gate-text">Please open the private link we sent you to RSVP. If you can't find it, reach out and we'll resend it.</p>
         </div>
 
         <form id="rsvpForm" class="rsvp-form" novalidate>
@@ -220,8 +241,8 @@
     </footer>
   </main>
 
-  <script src="assets/js/config.js?v=2"></script>
-  <script src="assets/js/app.js?v=2"></script>
-  <script src="assets/js/rsvp.js?v=2"></script>
+  <script src="assets/js/config.js?v=3"></script>
+  <script src="assets/js/app.js?v=3"></script>
+  <script src="assets/js/rsvp.js?v=3"></script>
 </body>
 </html>

@@ -1,97 +1,178 @@
 /**
- * Wedding RSVP — Google Apps Script backend
+ * Wedding RSVP — Google Apps Script backend (private Google Sheet)
  * ------------------------------------------------------------------
- * Bound to a PRIVATE Google Sheet owned by the couple.
- * No guest names or codes ever live in the public website repo.
+ * Security model:
+ * - The guest list and RSVPs live ONLY in this private Sheet. Nothing is
+ *   published to the website repo.
+ * - The web app endpoint accepts RSVP fields only; doGet exposes no data.
+ * - Invite codes are checked against the Guests sheet. By default a reply
+ *   without a valid invite code is rejected (REQUIRE_VALID_CODE = true).
+ * - Headcount is capped at the guest's MaxGuests value from the Guests sheet.
+ * - One reply per invite code: a guest can edit their answer; it updates
+ *   their existing row instead of creating duplicates.
+ * - Script lock prevents race conditions on concurrent submissions.
+ * - Cell values are sanitized against spreadsheet formula injection.
+ * - Only the Sheet owner (or NOTIFY_EMAIL) receives the notification email.
  *
  * Sheet tabs:
- *   Guests  — columns: Code | Name | MaxGuests | Status
- *             (Status is updated to "Accepted"/"Declined" on reply)
- *   RSVPs   — appended log: Timestamp | Name | Attending | Headcount | Note | Code | InviteName | Page
- *
- * Deploy: see SETUP.md. Paste the /exec Web App URL into
- * assets/js/config.js -> rsvp.endpoint
+ *   Guests — header: Code | Name | MaxGuests | Status
+ *   RSVPs  — created automatically if missing
  */
 
-var NOTIFY_EMAIL = ""; // leave blank to email the sheet owner automatically
-var GUESTS_SHEET = "Guests";
-var RSVPS_SHEET = "RSVPs";
+var SETTINGS = {
+  REQUIRE_VALID_CODE: true, // set false only if you want open RSVP links without personal codes
+  NOTIFY_EMAIL: "",         // blank = email the Sheet owner (Session.getEffectiveUser())
+  GUESTS_SHEET: "Guests",
+  RSVPS_SHEET: "RSVPs",
+  MAX_NOTE_LENGTH: 500,
+  MAX_HEADCOUNT: 10
+};
 
 function doGet() {
-  return ContentService.createTextOutput("Wedding RSVP endpoint is live.");
+  return ContentService.createTextOutput("Wedding RSVP endpoint is live.")
+    .setMimeType(ContentService.MimeType.TEXT);
 }
 
 function doPost(e) {
+  var lock = LockService.getScriptLock();
   try {
+    lock.waitLock(15000);
+
     var p = (e && e.parameter) || {};
-    var name = clean(p.name);
-    var attending = clean(p.attending).toLowerCase() === "yes" ? "Accepted" : "Declined";
-    var headcount = parseInt(p.headcount, 10) || 0;
-    var note = clean(p.note).slice(0, 500);
-    var code = clean(p.code).toUpperCase();
-    var inviteName = clean(p.inviteName);
+    var name = clean(p.name).slice(0, 80);
+    var attendingRaw = clean(p.attending).toLowerCase();
+    var attending = attendingRaw === "yes" ? "Accepted" : attendingRaw === "no" ? "Declined" : "";
+    var note = clean(p.note).slice(0, SETTINGS.MAX_NOTE_LENGTH);
+    var code = clean(p.code).toUpperCase().slice(0, 64);
+    var inviteName = clean(p.inviteName).slice(0, 80);
     var page = clean(p.page).slice(0, 300);
 
-    if (!name) {
-      return ContentService.createTextOutput("Missing name").setMimeType(ContentService.MimeType.TEXT);
+    if (!name || !attending) {
+      return text("Missing name or reply");
     }
-    if (attending === "Accepted" && (headcount < 1 || headcount > 10)) {
-      headcount = 1;
-    }
-    if (attending === "Declined") headcount = 0;
 
     var ss = SpreadsheetApp.getActiveSpreadsheet();
-    var guests = ss.getSheetByName(GUESTS_SHEET);
-    var log = ss.getSheetByName(RSVPS_SHEET);
+    var guests = ss.getSheetByName(SETTINGS.GUESTS_SHEET);
+    var log = ss.getSheetByName(SETTINGS.RSVPS_SHEET);
     if (!log) {
-      log = ss.insertSheet(RSVPS_SHEET);
-      log.appendRow(["Timestamp", "Name", "Attending", "Headcount", "Note", "Code", "InviteName", "Page"]);
+      log = ss.insertSheet(SETTINGS.RSVPS_SHEET);
+      log.appendRow(["Timestamp", "Name", "Attending", "Headcount", "Note", "Code", "InviteName", "Verified"]);
     }
 
-    var validGuest = false;
-    var guestRow = 0;
-    var guestName = inviteName || name;
+    var guest = findGuest(guests, code);
+    var verified = !!guest;
 
-    if (guests) {
-      var rows = guests.getDataRange().getValues();
-      for (var i = 1; i < rows.length; i++) {
-        var rowCode = String(rows[i][0] || "").trim().toUpperCase();
-        if (code && rowCode === code) {
-          validGuest = true;
-          guestRow = i + 1;
-          guestName = String(rows[i][1] || inviteName || name).trim();
-          break;
-        }
-      }
+    if (SETTINGS.REQUIRE_VALID_CODE && !verified) {
+      return text("Invalid or missing invitation code");
     }
 
-    var now = new Date();
-    log.appendRow([now, guestName, attending, headcount, note, code, inviteName, page]);
+    var guestName = verified ? guest.name : (inviteName || name);
 
-    if (guests && guestRow) {
-      guests.getRange(guestRow, 4).setValue(attending);
+    var headcount = parseInt(p.headcount, 10) || 0;
+    if (attending === "Declined") {
+      headcount = 0;
+    } else {
+      if (headcount < 1) headcount = 1;
+      var cap = verified && guest.maxGuests > 0 ? guest.maxGuests : SETTINGS.MAX_HEADCOUNT;
+      if (headcount > cap) headcount = cap;
     }
 
-    var notify = NOTIFY_EMAIL || Session.getEffectiveUser().getEmail();
+    // One reply per invite code: update the existing row when the guest edits.
+    var updated = false;
+    var existingRow = verified ? findRsvpRow(log, code) : 0;
+    var row = [
+      new Date(),
+      sanitizeCell(guestName),
+      attending,
+      headcount,
+      sanitizeCell(note),
+      sanitizeCell(code),
+      sanitizeCell(inviteName),
+      verified ? "Yes" : "No"
+    ];
+    if (existingRow) {
+      log.getRange(existingRow, 1, 1, row.length).setValues([row]);
+      updated = true;
+    } else {
+      log.appendRow(row);
+    }
+
+    // A blank code (open mode) never updates a guest row.
+    if (verified && guest.row) {
+      guests.getRange(guest.row, 4).setValue(attending);
+    }
+
+    var notify = SETTINGS.NOTIFY_EMAIL || getOwnerEmail();
     if (notify) {
       var subject = "RSVP: " + guestName + " — " + attending +
-        (attending === "Accepted" ? " (" + headcount + ")" : "");
+        (attending === "Accepted" ? " (" + headcount + ")" : "") +
+        (updated ? " [updated]" : "");
       var body =
         "Name: " + guestName + "\n" +
         "Reply: " + attending + "\n" +
         (attending === "Accepted" ? "Guests: " + headcount + "\n" : "") +
         (note ? "Note: " + note + "\n" : "") +
-        (code ? "Invite code: " + code + (validGuest ? " (verified)" : " (not found in Guests sheet)") + "\n" : "") +
-        "Received: " + now + "\n";
-      MailApp.sendEmail(notify, subject, body);
+        (code ? "Invite code: " + code + " (" + (verified ? "verified" : "unverified") + ")\n" : "") +
+        "Received: " + new Date() + "\n";
+      try {
+        MailApp.sendEmail(notify, subject, body);
+      } catch (mailErr) {
+        // Never lose the RSVP because email quota or permissions failed.
+      }
     }
 
-    return ContentService.createTextOutput("OK").setMimeType(ContentService.MimeType.TEXT);
+    return text("OK");
   } catch (err) {
-    return ContentService.createTextOutput("ERROR: " + err).setMimeType(ContentService.MimeType.TEXT);
+    return text("ERROR");
+  } finally {
+    try { lock.releaseLock(); } catch (e2) {}
   }
+}
+
+function findGuest(sheet, code) {
+  if (!sheet || !code) return null;
+  var rows = sheet.getDataRange().getValues();
+  for (var i = 1; i < rows.length; i++) {
+    var rowCode = String(rows[i][0] || "").trim().toUpperCase();
+    if (rowCode && rowCode === code) {
+      return {
+        row: i + 1,
+        name: String(rows[i][1] || "").trim(),
+        maxGuests: parseInt(rows[i][2], 10) || 0
+      };
+    }
+  }
+  return null;
+}
+
+function findRsvpRow(sheet, code) {
+  if (!sheet || !code) return 0;
+  var rows = sheet.getDataRange().getValues();
+  for (var i = 1; i < rows.length; i++) {
+    var rowCode = String(rows[i][5] || "").trim().toUpperCase();
+    if (rowCode && rowCode === code) return i + 1;
+  }
+  return 0;
+}
+
+function getOwnerEmail() {
+  try {
+    return Session.getEffectiveUser().getEmail();
+  } catch (err) {
+    return "";
+  }
+}
+
+function sanitizeCell(value) {
+  var s = String(value == null ? "" : value);
+  if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+  return s;
 }
 
 function clean(value) {
   return String(value == null ? "" : value).trim();
+}
+
+function text(value) {
+  return ContentService.createTextOutput(value).setMimeType(ContentService.MimeType.TEXT);
 }

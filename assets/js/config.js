@@ -18,24 +18,24 @@ window.WEDDING_CONFIG = {
 
   /* ISO date + time (24h). Used for the date text and the countdown. */
   date: {
-    iso: "2027-01-10T00:00:00+08:00",
+    iso: "2027-01-10T17:00:00+08:00",
     displayDate: "Sunday, the Tenth of January",
     displayYear: "Two Thousand Twenty-Seven",
-    displayTime: "Time to be announced", // TBD
-    timeNote: "Ceremony time to be announced" // TBD
+    displayTime: "Five o'clock in the evening",
+    timeNote: "Event begins at 5:00 PM"
   },
 
   venue: {
     name: "Lemuria Fine Dining",
-    address: "Address TBD", // TBD
-    city: "", // TBD
-    mapUrl: "" // optional Google Maps link
+    address: "#5 Julieta Circle, Horseshoe Village",
+    city: "Quezon City 1112",
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=Lemuria+Fine+Dining+5+Julieta+Circle+Horseshoe+Village+Quezon+City"
   },
 
   dressCode: {
     line: "Dress Code",
-    value: "Dress code TBD", // TBD
-    note: "Details will be shared soon."
+    value: "Semi-formal · Smart casual",
+    note: "Our colour is olive green — see the palette below."
   },
 
   /* A short personal note on the letter */
@@ -54,6 +54,40 @@ window.WEDDING_CONFIG = {
     { src: "assets/photos/photo-4.svg", caption: "photo 4 — add yours" }
   ],
 
+  /* Attire colour palette: olive green is the wedding colour, plus three
+     hues chosen to suit Lemuria's French-Mediterranean, warm-wood and
+     garden setting. Images are in assets/palette/. */
+  palette: [
+    {
+      name: "Olive Green",
+      hex: "#6B7A46",
+      role: "The wedding colour",
+      image: "assets/palette/olive-green.svg",
+      tips: "Wear it as a dress, linen suit or barong, tie, shawl or shirt — a grounded green that glows against the venue's warm wood, candlelight and garden greenery."
+    },
+    {
+      name: "Wine",
+      hex: "#6E2A33",
+      role: "Evening depth",
+      image: "assets/palette/wine.svg",
+      tips: "A rich burgundy for midi or maxi dresses, suits, barong accents, a pocket square or lip colour. It echoes the wine cellar and balances olive beautifully."
+    },
+    {
+      name: "Champagne Gold",
+      hex: "#C8A96A",
+      role: "Warm light",
+      image: "assets/palette/champagne-gold.svg",
+      tips: "Best as a satin dress, barong embroidery, or accessories — shoes, clutch, jewellery, tie. It mirrors the glass ceiling and warm lighting without competing with olive."
+    },
+    {
+      name: "Dusty Lavender",
+      hex: "#A697B5",
+      role: "Provence softness",
+      image: "assets/palette/dusty-lavender.svg",
+      tips: "A soft nod to the Lavender Room's Provence inspiration: a flowing dress, button-down, tie or floral detail. Pairs gently with olive and smart-casual linens."
+    }
+  ],
+
   /* RSVP backend.
      endpoint: the Google Apps Script Web App URL from apps-script/Code.gs
      (or a Formspree endpoint). Leave empty to use email fallback below.
@@ -61,6 +95,7 @@ window.WEDDING_CONFIG = {
   rsvp: {
     endpoint: "",
     rsvpEmail: "",
+    requireCode: true, // matches Code.gs REQUIRE_VALID_CODE: guests RSVP via their personal link
     useLocalDemo: true
   },
 

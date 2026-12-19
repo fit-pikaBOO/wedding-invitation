@@ -63,6 +63,30 @@
     });
   }
 
+  /* ---------- Attire palette ---------- */
+  var paletteGrid = document.getElementById("paletteGrid");
+  if (paletteGrid) {
+    var palette = Array.isArray(CFG.palette) ? CFG.palette : [];
+    palette.forEach(function (swatch, index) {
+      var card = document.createElement("figure");
+      card.className = "palette-card reveal";
+      card.style.setProperty("--delay", (index * 0.08) + "s");
+      card.innerHTML =
+        '<div class="palette-swatch">' +
+        '<img src="' + escapeHtml(swatch.image) + '" alt="' + escapeHtml(swatch.name) + ' fabric colour swatch" loading="lazy" />' +
+        "</div>" +
+        '<div class="palette-body">' +
+        '<div class="palette-top">' +
+        '<h4 class="palette-name">' + escapeHtml(swatch.name) + "</h4>" +
+        '<span class="palette-hex"><span class="palette-chip" style="background:' + escapeHtml(swatch.hex) + '"></span>' + escapeHtml(swatch.hex) + "</span>" +
+        "</div>" +
+        '<p class="palette-role">' + escapeHtml(swatch.role || "") + "</p>" +
+        '<p class="palette-tips">' + escapeHtml(swatch.tips || "") + "</p>" +
+        "</div>";
+      paletteGrid.appendChild(card);
+    });
+  }
+
   /* ---------- Map link ---------- */
   var mapLink = document.getElementById("mapLink");
   if (mapLink && CFG.venue && CFG.venue.mapUrl) {

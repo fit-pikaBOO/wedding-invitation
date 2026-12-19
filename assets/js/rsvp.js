@@ -39,6 +39,14 @@
     inviteNameInput.value = invite.name;
   }
 
+  /* ---------- Require personal link when configured ---------- */
+  if (RSVP.requireCode && !invite.code) {
+    form.hidden = true;
+    var gate = document.getElementById("rsvpGate");
+    if (gate) gate.hidden = false;
+    return;
+  }
+
   /* ---------- Headcount visibility ---------- */
   function attendingValue() {
     var checked = form.querySelector('input[name="attending"]:checked');
