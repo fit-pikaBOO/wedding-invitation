@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wedding Invitation — 3 Sample Designs</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 2.5rem 1.2rem 4rem;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      background: linear-gradient(180deg, #fbf5ec, #efe4d1);
+      color: #38342c;
+    }
+    header { text-align: center; max-width: 720px; margin: 0 auto 2.5rem; }
+    .eyebrow { font-family: "Jost", "Segoe UI", sans-serif; font-size: .7rem; letter-spacing: .28em; text-transform: uppercase; color: #7d9275; margin: 0; }
+    h1 { font-weight: 500; font-size: clamp(2rem, 5vw, 2.8rem); margin: .4rem 0 .4rem; }
+    header p { margin: 0 auto; color: #6d6659; font-style: italic; font-size: 1.08rem; max-width: 52ch; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.6rem; max-width: 1180px; margin: 0 auto; }
+    .card { background: #fffdf8; border: 1px solid #e6d4ae; border-radius: 6px; overflow: hidden; box-shadow: 0 20px 40px -26px rgba(70,55,25,.4); display: flex; flex-direction: column; }
+    .card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: top; border-bottom: 1px solid #e6d4ae; background: #f1e7d5; }
+    .card-body { padding: 1.2rem 1.3rem 1.4rem; display: flex; flex-direction: column; gap: .4rem; flex: 1; }
+    .num { font-family: "Jost", "Segoe UI", sans-serif; font-size: .64rem; letter-spacing: .24em; text-transform: uppercase; color: #a8843f; }
+    h2 { margin: 0; font-weight: 600; font-size: 1.5rem; }
+    .desc { margin: 0; color: #6d6659; font-size: 1rem; line-height: 1.5; flex: 1; }
+    .links { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .8rem; }
+    a.btn { display: inline-block; text-decoration: none; padding: .55rem 1.1rem; border-radius: 999px; font-family: "Jost", "Segoe UI", sans-serif; font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; }
+    a.primary { background: #4f664d; color: #fbf8f0; }
+    a.ghost { border: 1px solid #e6d4ae; color: #4f664d; }
+    @media (max-width: 900px) { .grid { grid-template-columns: 1fr; max-width: 520px; } }
+  </style>
+</head>
+<body>
+  <header>
+    <p class="eyebrow">HVI-70 · Sample designs</p>
+    <h1>The Three Wedding Invitation Concepts</h1>
+    <p>Same content, three moods — click any card to open the live sample site.</p>
+  </header>
+  <div class="grid">
+    <article class="card">
+      <img src="02-letter-desktop.png" alt="The Letter preview" />
+      <div class="card-body">
+        <span class="num">Option 1</span>
+        <h2>The Letter</h2>
+        <p class="desc">Animated envelope + wax seal opens into a cream, sage and soft-gold letter. Polaroid photo strip, countdown, on-site RSVP.</p>
+        <div class="links">
+          <a class="btn primary" href="../index.html">Open sample</a>
+          <a class="btn ghost" href="../index.html#palette">Palette</a>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <img src="08-our-story-desktop.png" alt="Our Story preview" />
+      <div class="card-body">
+        <span class="num">Option 2</span>
+        <h2>Our Story</h2>
+        <p class="desc">A blush and terracotta storybook scroll — chapters with tilted photos, a swipeable photo carousel, and a soft romantic feel.</p>
+        <div class="links">
+          <a class="btn primary" href="../our-story.html">Open sample</a>
+        </div>
+      </div>
+    </article>
+    <article class="card">
+      <img src="11-emerald-cinema-desktop.png" alt="Emerald Cinema preview" />
+      <div class="card-body">
+        <span class="num">Option 3</span>
+        <h2>Emerald Cinema</h2>
+        <p class="desc">Emerald and gold monogram intro, cinematic reveal, live countdown, film-strip photo reel.</p>
+        <div class="links">
+          <a class="btn primary" href="../emerald-cinema.html">Open sample</a>
+          <a class="btn ghost" href="10-emerald-cinema-intro.png">Intro shot</a>
+        </div>
+      </div>
+    </article>
+  </div>
+</body>
+</html>

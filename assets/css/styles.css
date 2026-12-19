@@ -87,6 +87,70 @@ textarea {
   color: var(--sage-deep);
 }
 
+/* Sample-design switcher */
+.variant-nav {
+  position: fixed;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 6px;
+  background: rgba(255, 253, 248, 0.9);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(196, 162, 103, 0.4);
+  border-radius: 999px;
+  box-shadow: 0 10px 26px -14px rgba(70, 55, 25, 0.35);
+  font-size: 0.74rem;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+
+.variant-label {
+  padding: 0 8px;
+  color: var(--ink-soft);
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  display: none;
+}
+
+.variant-nav a {
+  padding: 6px 12px;
+  border-radius: 999px;
+  color: var(--ink-soft);
+  text-decoration: none;
+  transition: background 0.25s, color 0.25s;
+}
+
+.variant-nav a:hover {
+  color: var(--sage-deep);
+}
+
+.variant-nav a.is-active {
+  background: var(--sage-deep);
+  color: #fbf8f0;
+}
+
+@media (min-width: 720px) {
+  .variant-label {
+    display: inline;
+  }
+}
+
+@media (max-width: 480px) {
+  .variant-nav {
+    top: 8px;
+    font-size: 0.66rem;
+  }
+
+  .variant-nav a {
+    padding: 5px 8px;
+  }
+}
+
 /* ------------------------------------------------------------------
    Petals canvas
    ------------------------------------------------------------------ */
