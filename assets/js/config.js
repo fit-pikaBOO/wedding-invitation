@@ -28,6 +28,8 @@ window.WEDDING_CONFIG = {
 
   /* Wedding party */
   weddingParty: [
+    { role: "Father of the Groom", name: "Antonio Bondad" },
+    { role: "Mother of the Groom", name: "Filipina Bondad" },
     { role: "Mother of the Bride", name: "Jeannie Pamatmat" },
     { role: "Man of Honor", name: "Van Pamatmat" },
     { role: "Best Woman", name: "Maricar Abad" }
@@ -37,8 +39,8 @@ window.WEDDING_CONFIG = {
   sponsors: [
     ["Marilyn Parinas", "Bill Parinas"],
     ["Alma Alvarez", "Aries Alvarez"],
-    ["Lorna Concio", "Eduardo Elca", "Filipinas Bonagua"],
-    ["Belinda de Torres", "Wilfredo de Torres"]
+    ["Belinda de Torres", "Wilfredo de Torres"],
+    ["Lorna Concio", "Eduardo Elca", "Filipinas Bonagua"]
   ],
 
   /* Falling decorative florals */

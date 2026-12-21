@@ -2428,14 +2428,17 @@ body {
 /* Wedding party */
 .party-section { padding-top: 2.5rem; }
 .party-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 1.3rem;
   max-width: 880px;
   margin: 0 auto;
 }
 .party-card {
   position: relative;
+  flex: 0 1 calc((100% - 2.6rem) / 3);
+  max-width: calc((100% - 2.6rem) / 3);
   margin: 0;
   padding: 1.7rem 1.2rem 1.8rem;
   text-align: center;
@@ -2476,9 +2479,15 @@ body {
 }
 @media (max-width: 700px) {
   .party-grid {
-    grid-template-columns: 1fr;
+    flex-direction: column;
+    align-items: center;
     max-width: 360px;
     gap: 1rem;
+  }
+  .party-card {
+    flex: none;
+    width: 100%;
+    max-width: 360px;
   }
 }
 

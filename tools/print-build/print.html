@@ -338,28 +338,31 @@
   .p4-head { text-align: center; }
   .p4-title { font-size: 120px; margin-top: 6px; }
   .party-row {
-    margin-top: 42px;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
+    margin-top: 36px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 18px;
   }
   .party-item {
-    padding: 30px 18px 32px;
+    flex: 0 1 calc((100% - 36px) / 3);
+    max-width: calc((100% - 36px) / 3);
+    padding: 22px 14px 24px;
     text-align: center;
     border: 1px solid rgba(185, 150, 96, .55);
     border-radius: 14px;
     background: rgba(255, 253, 247, .55);
   }
   .party-role {
-    margin: 0 0 8px;
+    margin: 0 0 7px;
     font-family: 'Jost', sans-serif;
-    font-size: 20px;
+    font-size: 18px;
     font-weight: 500;
     letter-spacing: .22em;
     text-transform: uppercase;
     color: #a97960;
   }
-  .party-name { margin: 0; font-size: 40px; font-weight: 600; color: #3d3328; letter-spacing: .03em; }
+  .party-name { margin: 0; font-size: 38px; font-weight: 600; color: #3d3328; letter-spacing: .03em; }
   .p4-script { font-size: 116px; text-align: center; margin-top: 46px; }
   .sponsors {
     margin: 18px auto 0;
@@ -561,6 +564,14 @@
     <h1 class="script p4-title">The Wedding Party</h1>
   </div>
   <div class="party-row">
+    <div class="party-item">
+      <p class="party-role">Father of the Groom</p>
+      <p class="party-name">Antonio Bondad</p>
+    </div>
+    <div class="party-item">
+      <p class="party-role">Mother of the Groom</p>
+      <p class="party-name">Filipina Bondad</p>
+    </div>
     <div class="party-item">
       <p class="party-role">Mother of the Bride</p>
       <p class="party-name">Jeannie Pamatmat</p>
