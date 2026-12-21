@@ -1,0 +1,10 @@
+# Private guest data / links — never commit
+guests.csv
+guests-sheet.csv
+guest-links*.tsv
+private/
+*.env
+
+# Tooling artifacts
+.playwright-mcp/
+.DS_Store

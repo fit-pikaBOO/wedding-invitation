@@ -114,16 +114,16 @@ python3 -m http.server 8000
 # open http://localhost:8000/invite/?to=Guest%20Name&code=DEMO-101
 ```
 
-## 4. Deploy to GitHub Pages (free) — only after approval
+## 4. GitHub Pages (live)
 
-1. Create a public GitHub repo, e.g. `jhet-abad_tmemu/wedding-invitation`.
-2. Push this folder to `main`.
-3. Repo → Settings → Pages → Source: **Deploy from a branch**, branch `main`, folder `/ (root)`.
-4. Site appears at `https://<user>.github.io/<repo>/` within a minute or two.
-   `.nojekyll` is included so asset folders serve as-is.
-5. Optional: Settings → Pages → Custom domain.
+Hosted from the personal GitHub account **fit-pikaBOO** only:
+`https://github.com/fit-pikaBOO/wedding-invitation` → GitHub Pages at
+`https://fit-pikaboo.github.io/wedding-invitation/`.
 
-No push or publish until Jhet/Steve approve.
+- Branch `main`, folder `/ (root)`, `.nojekyll` included.
+- Personal invite links: `https://fit-pikaboo.github.io/wedding-invitation/invite/?to=<name>&code=<code>`.
+- Use `GH_TOKEN=$(gh auth token --user fit-pikaBOO) gh ...` for repo operations (never switch the global gh account).
+- Private guest CSV / sheet / links stay outside this repo (`.gitignore` excludes them).
 
 ## Modularity
 
