@@ -36,7 +36,6 @@ window.WEDDING_CONFIG = {
   /* Ninongs & Ninangs */
   sponsors: [
     ["Marilyn Parinas", "Bill Parinas"],
-    ["Alec Dy-Liacco", "Myn Dy-Liacco"],
     ["Alma Alvarez", "Aries Alvarez"],
     ["Lorna Concio", "Eduardo Elca", "Filipinas Bonagua"],
     ["Belinda de Torres", "Wilfredo de Torres"]
