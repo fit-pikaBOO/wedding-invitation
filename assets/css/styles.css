@@ -1843,3 +1843,47 @@ body {
   color: var(--gold-light);
   letter-spacing: 0.02em;
 }
+
+/* Fix closed-envelope overlap: opaque front hides the letter peek + seal text */
+.envelope-front {
+  background: linear-gradient(180deg, #124234 0%, #0d3127 45%, #08231c 100%);
+  border: 1px solid rgba(212, 175, 106, 0.45);
+}
+.envelope-front::before,
+.envelope-front::after {
+  opacity: 1;
+  background: linear-gradient(140deg, #0f3a2d 0%, #0b2a21 100%);
+}
+.envelope-flap {
+  background: linear-gradient(180deg, #0b2a21 0%, #124234 55%, #0d3127 100%);
+}
+.envelope-back { background: linear-gradient(160deg, #0b2a21 0%, #061a15 100%); }
+/* Keep the seal centered with generous clearance from the address line */
+.envelope-address { top: 25%; }
+.seal { top: 61%; }
+
+/* Seal monogram fit for K & K monograms */
+.seal-monogram {
+  font-size: clamp(1.25rem, 3.2vw, 1.65rem);
+  line-height: 1;
+  padding: 0 4px;
+}
+
+/* Ensure the emerald background covers the whole document (not just one viewport) */
+html { background: #051813; }
+body {
+  background-color: #051813;
+  background-image: radial-gradient(120% 60% at 50% 0%, #123a2e 0%, #08231c 42%, #051813 100%);
+  background-repeat: no-repeat;
+  background-attachment: scroll;
+  background-size: 100% 100%;
+}
+.seal-monogram {
+  font-size: clamp(1.05rem, 2.6vw, 1.35rem);
+  padding: 0 2px;
+}
+
+@media (max-width: 480px) {
+  .envelope-address { top: 20%; }
+  .seal { top: 66%; }
+}

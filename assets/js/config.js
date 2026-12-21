@@ -7,9 +7,9 @@
 window.WEDDING_CONFIG = {
   couple: {
     a: "Kenneth",
-    b: "Janina",
+    b: "Krea",
     fullNames: "Ferdinand Kenneth Abad & Janina Krea Pamatmat",
-    monogram: "K & J"
+    monogram: "K & K"
   },
 
   /* Wedding hashtag shown in the footer */
