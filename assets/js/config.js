@@ -67,7 +67,7 @@ window.WEDDING_CONFIG = {
         srcset: "assets/dress-code/ladies-400.webp 400w, assets/dress-code/ladies-800.webp 800w",
         width: 800,
         height: 1000,
-        alt: "Dress code for the ladies: an olive green wrap midi dress with champagne heels, a champagne satin slip dress with gold clutch, and a black wide-leg jumpsuit with gold earrings.",
+        alt: "Watercolor dress code illustration for the ladies showing three mannequins: an olive green wrap midi dress with champagne heels, a champagne satin slip dress with gold clutch, and a black wide-leg jumpsuit with gold earrings.",
         caption: "Olive green, champagne, or black — midi dresses, jumpsuits, heels & gold accents."
       },
       {
@@ -75,7 +75,7 @@ window.WEDDING_CONFIG = {
         srcset: "assets/dress-code/gents-400.webp 400w, assets/dress-code/gents-800.webp 800w",
         width: 800,
         height: 1000,
-        alt: "Dress code for the gentlemen: an olive green linen suit with champagne tie, a champagne embroidered barong tagalog with black slacks, and a black suit with olive tie and champagne pocket square.",
+        alt: "Watercolor dress code illustration for the gentlemen showing three mannequins: an olive green linen suit with champagne tie, a champagne embroidered barong tagalog with black slacks, and a black suit with olive tie and champagne pocket square.",
         caption: "Olive linen suits, an embroidered barong, or a black suit lifted with olive & champagne."
       }
     ]
