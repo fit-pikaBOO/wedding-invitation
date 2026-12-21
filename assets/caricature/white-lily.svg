@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="White lily bloom">
+  <defs>
+    <radialGradient id="lilyPetal" cx="50%" cy="78%" r="80%">
+      <stop offset="0%" stop-color="#F1E5CF"/>
+      <stop offset="45%" stop-color="#FBF5E9"/>
+      <stop offset="100%" stop-color="#FFFEF9"/>
+    </radialGradient>
+    <radialGradient id="lilyCenter" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#C7D08B"/>
+      <stop offset="100%" stop-color="#98A968"/>
+    </radialGradient>
+    <linearGradient id="lilyLeaf" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#8EA36F"/>
+      <stop offset="100%" stop-color="#5F7750"/>
+    </linearGradient>
+    <g id="lilyPetalShape">
+      <path d="M120 122 C102 100 92 72 100 46 C105 31 114 20 120 14 C126 20 135 31 140 46 C148 72 138 100 120 122 Z" fill="url(#lilyPetal)" stroke="#D6C8B0" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="M120 110 C120 86 119 58 120 24" fill="none" stroke="#E4D7BF" stroke-width="1.4" stroke-linecap="round"/>
+      <path d="M108 88 C110 68 114 48 120 26" fill="none" stroke="#FFFFFF" stroke-width="2.4" opacity=".7" stroke-linecap="round"/>
+      <path d="M113 106 C105 88 102 68 106 50" fill="none" stroke="#D9CBB4" stroke-width="1.1" opacity=".65" stroke-linecap="round"/>
+    </g>
+  </defs>
+
+  <!-- small sage leaves behind bloom -->
+  <path d="M110 148 C90 168 78 194 80 224 C100 206 114 182 120 158 Z" fill="url(#lilyLeaf)" opacity=".85"/>
+  <path d="M130 148 C150 168 162 194 160 224 C140 206 126 182 120 158 Z" fill="url(#lilyLeaf)" opacity=".85"/>
+  <path d="M110 156 C96 174 88 194 86 212 M130 156 C144 174 152 194 154 212" fill="none" stroke="#C8D4B0" stroke-width="1.4" opacity=".55" stroke-linecap="round"/>
+
+  <!-- six white lily petals -->
+  <g transform="rotate(12 120 120)">
+    <use href="#lilyPetalShape" transform="rotate(0 120 120)"/>
+    <use href="#lilyPetalShape" transform="rotate(60 120 120)"/>
+    <use href="#lilyPetalShape" transform="rotate(120 120 120)"/>
+    <use href="#lilyPetalShape" transform="rotate(180 120 120)"/>
+    <use href="#lilyPetalShape" transform="rotate(240 120 120)"/>
+    <use href="#lilyPetalShape" transform="rotate(300 120 120)"/>
+
+    <!-- soft inner petal shading -->
+    <g fill="#EFE3CD" opacity=".55">
+      <path d="M120 118 C112 104 109 88 113 72 C117 88 119 102 120 118 Z"/>
+      <path d="M120 118 C128 104 131 88 127 72 C123 88 121 102 120 118 Z"/>
+    </g>
+
+    <!-- golden stamens -->
+    <g stroke="#D9C88E" stroke-width="2.4" stroke-linecap="round">
+      <path d="M120 120 L120 76"/>
+      <path d="M120 120 L158 90"/>
+      <path d="M120 120 L162 126"/>
+      <path d="M120 120 L142 162"/>
+      <path d="M120 120 L98 162"/>
+      <path d="M120 120 L78 126"/>
+      <path d="M120 120 L82 90"/>
+    </g>
+    <g fill="#C88C45" stroke="#9A642C" stroke-width=".8">
+      <ellipse cx="120" cy="73" rx="4.6" ry="7"/>
+      <ellipse cx="160" cy="88" rx="4.6" ry="7" transform="rotate(48 160 88)"/>
+      <ellipse cx="165" cy="126" rx="4.6" ry="7" transform="rotate(86 165 126)"/>
+      <ellipse cx="144" cy="165" rx="4.6" ry="7" transform="rotate(128 144 165)"/>
+      <ellipse cx="96" cy="165" rx="4.6" ry="7" transform="rotate(-128 96 165)"/>
+      <ellipse cx="75" cy="126" rx="4.6" ry="7" transform="rotate(-86 75 126)"/>
+      <ellipse cx="80" cy="88" rx="4.6" ry="7" transform="rotate(-48 80 88)"/>
+    </g>
+
+    <!-- center -->
+    <circle cx="120" cy="120" r="9" fill="url(#lilyCenter)" stroke="#788A56" stroke-width="1.4"/>
+    <circle cx="117" cy="117" r="3" fill="#E7EDC9" opacity=".8"/>
+  </g>
+</svg>

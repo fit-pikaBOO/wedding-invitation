@@ -33,6 +33,11 @@ window.WEDDING_CONFIG = {
     { role: "Best Woman", name: "Maricar Abad" }
   ],
 
+  /* Falling decorative florals */
+  floral: {
+    lily: "assets/caricature/white-lily.svg"
+  },
+
   /* Shown on the envelope and at the top of the letter */
   invitationLine: "Together with their families",
   requestLine: "request the pleasure of your company",

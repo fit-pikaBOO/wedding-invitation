@@ -242,7 +242,7 @@
     timer = window.setInterval(tickCountdown, 30000);
   }
 
-  /* ---------- Falling petals, olive leaves, confetti & tiny hearts ---------- */
+  /* ---------- Falling white lilies, petals, confetti, hearts & Pippa/Zoey ---------- */
   var canvas = document.getElementById("petals");
   var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var saveData = !!(navigator.connection && navigator.connection.saveData);
@@ -251,22 +251,31 @@
     var ctx = canvas.getContext("2d");
     var particles = [];
     var petalColors = ["#ecd3a0", "#d4af6a", "#f4ead8", "#c7b37e", "#a9bfa4", "#8b9a62", "#f0c9b8"];
-    var petalShapes = ["dogPippa", "dogZoey", "petal", "petal", "leaf", "confetti", "heart", "sparkle", "petal", "leaf", "confetti", "heart"];
+    var petalShapes = [
+      "dogPippa", "dogZoey", "lily", "lily",
+      "petal", "confetti", "heart", "dogPippa",
+      "lily", "dogZoey", "petal", "lily",
+      "confetti", "heart", "dogPippa", "dogZoey",
+      "lily", "petal"
+    ];
     var width = 0;
     var height = 0;
     var rafId = null;
 
-    /* Cute Pippa & Zoey caricature sprites for the falling animation */
+    /* Cute Pippa & Zoey + white lily sprites for the falling animation */
+    var spriteSources = {};
     var dogSources = (CFG.pets && CFG.pets.caricatures) || {
       pippa: "assets/caricature/pippa.svg",
       zoey: "assets/caricature/zoey.svg"
     };
-    var dogSprites = {};
-    Object.keys(dogSources).forEach(function (key) {
+    Object.keys(dogSources).forEach(function (key) { spriteSources[key] = dogSources[key]; });
+    spriteSources.lily = (CFG.floral && CFG.floral.lily) || "assets/caricature/white-lily.svg";
+    var sprites = {};
+    Object.keys(spriteSources).forEach(function (key) {
       var sprite = new Image();
       sprite.decoding = "async";
-      sprite.onload = function () { dogSprites[key] = sprite; };
-      sprite.src = dogSources[key];
+      sprite.onload = function () { sprites[key] = sprite; };
+      sprite.src = spriteSources[key];
     });
 
     function resize() {
@@ -283,9 +292,10 @@
     function makeParticle(randomY) {
       var shape = petalShapes[Math.floor(Math.random() * petalShapes.length)];
       var isDog = shape === "dogPippa" || shape === "dogZoey";
+      var isLily = shape === "lily";
       var base = isDog ? 13 + Math.random() * 7
+        : isLily ? 9 + Math.random() * 4.5
         : shape === "confetti" ? 4.5 + Math.random() * 4.5
-        : shape === "sparkle" ? 3.5 + Math.random() * 3.5
         : shape === "heart" ? 4 + Math.random() * 4
         : 5 + Math.random() * 6.5;
       return {
@@ -293,15 +303,15 @@
         x: Math.random() * width,
         y: randomY ? Math.random() * height : -36,
         size: base,
-        speedY: isDog ? 0.2 + Math.random() * 0.32 : 0.22 + Math.random() * 0.5 + (base > 8 ? 0.12 : 0),
+        speedY: isDog || isLily ? 0.2 + Math.random() * 0.34 : 0.22 + Math.random() * 0.5 + (base > 8 ? 0.12 : 0),
         speedX: -0.22 + Math.random() * 0.44,
         sway: Math.random() * Math.PI * 2,
         swaySpeed: 0.006 + Math.random() * 0.011,
-        swayAmp: isDog ? 0.45 + Math.random() * 0.65 : 0.35 + Math.random() * 0.75,
-        rot: isDog ? (Math.random() - 0.5) * 0.55 : Math.random() * Math.PI * 2,
-        rotSpeed: isDog ? (Math.random() - 0.5) * 0.006 : (Math.random() - 0.5) * (shape === "confetti" ? 0.035 : 0.016),
+        swayAmp: isDog ? 0.45 + Math.random() * 0.65 : isLily ? 0.4 + Math.random() * 0.55 : 0.35 + Math.random() * 0.75,
+        rot: isDog ? (Math.random() - 0.5) * 0.55 : isLily ? -0.45 + Math.random() * 0.9 : Math.random() * Math.PI * 2,
+        rotSpeed: isDog ? (Math.random() - 0.5) * 0.006 : isLily ? (Math.random() - 0.5) * 0.009 : (Math.random() - 0.5) * (shape === "confetti" ? 0.035 : 0.016),
         color: petalColors[Math.floor(Math.random() * petalColors.length)],
-        alpha: isDog ? 0.84 + Math.random() * 0.14 : 0.5 + Math.random() * 0.38
+        alpha: isDog || isLily ? 0.86 + Math.random() * 0.12 : 0.5 + Math.random() * 0.38
       };
     }
 
@@ -318,10 +328,11 @@
       ctx.translate(p.x, p.y);
       ctx.rotate(p.rot);
       ctx.globalAlpha = p.alpha;
-      if (p.shape === "dogPippa" || p.shape === "dogZoey") {
-        var sprite = dogSprites[p.shape === "dogPippa" ? "pippa" : "zoey"];
+      if (p.shape === "dogPippa" || p.shape === "dogZoey" || p.shape === "lily") {
+        var spriteKey = p.shape === "dogPippa" ? "pippa" : p.shape === "dogZoey" ? "zoey" : "lily";
+        var sprite = sprites[spriteKey];
         if (sprite) {
-          var d = s * 2.25;
+          var d = s * (p.shape === "lily" ? 2.35 : 2.25);
           ctx.drawImage(sprite, -d / 2, -d / 2, d, d);
         }
         ctx.restore();
@@ -341,18 +352,6 @@
         ctx.moveTo(0, -s * 0.38);
         ctx.quadraticCurveTo(s * 0.16, 0, 0, s * 0.44);
         ctx.stroke();
-      } else if (p.shape === "leaf") {
-        ctx.moveTo(0, -s * 0.85);
-        ctx.bezierCurveTo(s * 0.7, -s * 0.35, s * 0.72, s * 0.4, 0, s * 0.92);
-        ctx.bezierCurveTo(-s * 0.72, s * 0.4, -s * 0.7, -s * 0.35, 0, -s * 0.85);
-        ctx.fill();
-        ctx.globalAlpha = p.alpha * 0.5;
-        ctx.strokeStyle = "#f4ead8";
-        ctx.lineWidth = 0.9;
-        ctx.beginPath();
-        ctx.moveTo(0, -s * 0.62);
-        ctx.lineTo(0, s * 0.68);
-        ctx.stroke();
       } else if (p.shape === "confetti") {
         var w = s * 1.35, h = s * 0.55, r = h * 0.35;
         ctx.moveTo(-w / 2 + r, -h / 2);
@@ -370,13 +369,6 @@
         ctx.moveTo(0, hs * 0.72);
         ctx.bezierCurveTo(-hs * 1.35, -hs * 0.08, -hs * 0.45, -hs * 1.05, 0, -hs * 0.32);
         ctx.bezierCurveTo(hs * 0.45, -hs * 1.05, hs * 1.35, -hs * 0.08, 0, hs * 0.72);
-        ctx.fill();
-      } else {
-        ctx.moveTo(0, -s);
-        ctx.quadraticCurveTo(s * 0.16, -s * 0.16, s, 0);
-        ctx.quadraticCurveTo(s * 0.16, s * 0.16, 0, s);
-        ctx.quadraticCurveTo(-s * 0.16, s * 0.16, -s, 0);
-        ctx.quadraticCurveTo(-s * 0.16, -s * 0.16, 0, -s);
         ctx.fill();
       }
       ctx.restore();
