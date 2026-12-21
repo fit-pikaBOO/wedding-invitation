@@ -8,6 +8,8 @@ window.WEDDING_CONFIG = {
   couple: {
     a: "Kenneth",
     b: "Krea",
+    fullNameA: "Ferdinand Kenneth Abad",
+    fullNameB: "Janina Krea Pamatmat",
     fullNames: "Ferdinand Kenneth Abad & Janina Krea Pamatmat",
     monogram: "K & K"
   },
@@ -22,11 +24,11 @@ window.WEDDING_CONFIG = {
 
   /* ISO date + time (24h). Used for the date text and the countdown. */
   date: {
-    iso: "2027-01-10T17:00:00+08:00",
+    iso: "2027-01-10T16:00:00+08:00",
     displayDate: "Sunday, the Tenth of January",
     displayYear: "Two Thousand Twenty-Seven",
-    displayTime: "Five o'clock in the evening",
-    timeNote: "Event begins at 5:00 PM"
+    displayTime: "Four o'clock in the afternoon",
+    timeNote: "Event begins at 4:00 PM"
   },
 
   venue: {
@@ -45,11 +47,17 @@ window.WEDDING_CONFIG = {
     guide: [
       {
         image: "assets/dress-code/ladies.png",
+        srcset: "assets/dress-code/ladies-400.webp 400w, assets/dress-code/ladies-800.webp 800w",
+        width: 800,
+        height: 1000,
         alt: "Dress code for the ladies: an olive green wrap midi dress with champagne heels, a champagne satin slip dress with gold clutch, and a black wide-leg jumpsuit with gold earrings.",
         caption: "Olive green, champagne, or black — midi dresses, jumpsuits, heels & gold accents."
       },
       {
         image: "assets/dress-code/gents.png",
+        srcset: "assets/dress-code/gents-400.webp 400w, assets/dress-code/gents-800.webp 800w",
+        width: 800,
+        height: 1000,
         alt: "Dress code for the gentlemen: an olive green linen suit with champagne tie, a champagne embroidered barong tagalog with black slacks, and a black suit with olive tie and champagne pocket square.",
         caption: "Olive linen suits, an embroidered barong, or a black suit lifted with olive & champagne."
       }
@@ -67,14 +75,14 @@ window.WEDDING_CONFIG = {
   /* Photos: 4–8 items. Put real images in assets/photos/ and list them here.
      Caption is shown on the polaroid. */
   photos: [
-    { src: "assets/photos/engagement.jpg", caption: "she said yes" },
-    { src: "assets/photos/kiss.jpg", caption: "forever starts here" },
-    { src: "assets/photos/beach.jpg", caption: "our happy place" },
-    { src: "assets/photos/mountain.jpg", caption: "little adventures" },
-    { src: "assets/photos/waterfall.jpg", caption: "playing dress-up" },
-    { src: "assets/photos/costume-street.jpg", caption: "hand in hand" },
-    { src: "assets/photos/paint-studio.jpg", caption: "sip, paint, laugh" },
-    { src: "assets/photos/dogs.jpg", caption: "our furry VIPs" }
+    { src: "assets/photos/engagement.jpg", srcset: "assets/photos/engagement-400.webp 400w, assets/photos/engagement-800.webp 800w", width: 800, height: 533, caption: "she said yes" },
+    { src: "assets/photos/kiss.jpg", srcset: "assets/photos/kiss-400.webp 400w, assets/photos/kiss-800.webp 800w", width: 800, height: 534, caption: "forever starts here" },
+    { src: "assets/photos/beach.jpg", srcset: "assets/photos/beach-400.webp 400w, assets/photos/beach-800.webp 800w", width: 800, height: 600, caption: "our happy place" },
+    { src: "assets/photos/mountain.jpg", srcset: "assets/photos/mountain-400.webp 400w, assets/photos/mountain-800.webp 800w", width: 800, height: 600, caption: "little adventures" },
+    { src: "assets/photos/waterfall.jpg", srcset: "assets/photos/waterfall-400.webp 400w, assets/photos/waterfall-800.webp 800w", width: 800, height: 1067, caption: "playing dress-up" },
+    { src: "assets/photos/costume-street.jpg", srcset: "assets/photos/costume-street-400.webp 400w, assets/photos/costume-street-800.webp 800w", width: 800, height: 1067, caption: "hand in hand" },
+    { src: "assets/photos/paint-studio.jpg", srcset: "assets/photos/paint-studio-400.webp 400w, assets/photos/paint-studio-800.webp 800w", width: 800, height: 1067, caption: "sip, paint, laugh" },
+    { src: "assets/photos/dogs.jpg", srcset: "assets/photos/dogs-400.webp 400w, assets/photos/dogs-800.webp 800w", width: 800, height: 1067, caption: "our furry VIPs" }
   ],
 
   /* Attire colour palette: olive green is the wedding colour, paired with

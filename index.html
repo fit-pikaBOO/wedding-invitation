@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Great+Vibes&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/styles.css?v=11" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=12" />
 </head>
 <body class="is-closed">
 
@@ -64,7 +64,11 @@
           <em>&amp;</em>
           <span data-bind="couple.b"></span>
         </h2>
-        <p class="hero-fullnames" data-bind="couple.fullNames"></p>
+        <p class="hero-fullnames">
+          <span class="hero-fullname-a" data-bind="couple.fullNameA"></span>
+          <span class="hero-fullname-amp" aria-hidden="true">&amp;</span>
+          <span class="hero-fullname-b" data-bind="couple.fullNameB"></span>
+        </p>
         <div class="ornament" aria-hidden="true">
           <span class="ornament-line"></span>
           <svg viewBox="0 0 24 24" class="ornament-leaf"><path d="M12 21c0-7 3-12 9-16-1 8-4 13-9 16Zm0 0c0-5-2-9-6-12 0 6 2 10 6 12Z"/></svg>
@@ -169,7 +173,7 @@
         <p class="gift-text" data-bind="gifts.message"></p>
         <div class="gift-qr-wrap">
           <div class="gift-qr">
-            <img id="giftQrImg" alt="GCash or bank transfer QR code" />
+            <img id="giftQrImg" alt="GCash or bank transfer QR code" loading="lazy" decoding="async" />
           </div>
           <div class="gift-qr-info">
             <p class="gift-qr-caption" data-bind="gifts.qrCaption"></p>
@@ -269,8 +273,8 @@
     </footer>
   </main>
 
-  <script src="assets/js/config.js?v=11"></script>
-  <script src="assets/js/app.js?v=11"></script>
+  <script src="assets/js/config.js?v=12"></script>
+  <script src="assets/js/app.js?v=12"></script>
   <script src="assets/js/rsvp.js?v=12"></script>
 </body>
 </html>

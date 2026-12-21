@@ -1842,11 +1842,28 @@ body {
 /* Full names + hashtag */
 .hero-fullnames {
   margin: 0.15rem 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.05rem 0.45rem;
   font-family: var(--serif);
   font-size: clamp(0.86rem, 2.2vw, 1.02rem);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--cream-soft);
+}
+@media (max-width: 640px) {
+  .hero-fullname-b {
+    flex-basis: 100%;
+  }
+}
+@media (max-width: 480px) {
+  .hero-fullnames {
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    gap: 0.1rem 0.35rem;
+  }
 }
 .footer-hashtag {
   margin: 0.9rem 0 0;
@@ -1925,6 +1942,8 @@ body {
   display: block;
   width: 100%;
   height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
   background: #fbf5ea;
 }
 .attire-caption {
