@@ -141,7 +141,7 @@ window.WEDDING_CONFIG = {
     eyebrow: "With love (and a wink)",
     title: "A Little Gift Note",
     message:
-      "Your presence is our favourite present — honestly! But if you're the generous type (and we know some of you lol), a cash gift would be hugely appreciated. Think of it as sponsoring our happily-ever-after... and our first grocery run as newlyweds.",
+      "Your presence is our favourite present — honestly! But if you're the generous type (and we know some of you are lol), a cash gift would be hugely appreciated. Think of it as sponsoring our happily-ever-after... and our first grocery run as newlyweds.",
     qrCaption: "Scan to send your gift via BPI or GCash",
     qrNote: "Transfer fees may apply.",
     qrs: [
