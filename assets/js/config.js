@@ -114,12 +114,25 @@ window.WEDDING_CONFIG = {
     title: "A Little Gift Note",
     message:
       "Your presence is our favourite present — honestly! But if you're the generous type (and we know some of you lol), a cash gift would be hugely appreciated. Think of it as sponsoring our happily-ever-after... and our first grocery run as newlyweds.",
-    qrImage: "assets/gifts/qr-placeholder.svg",
-    qrCaption: "Scan to send via GCash or bank transfer",
-    qrNote: "QR code placeholder — replace with your GCash / bank QR image and account details.",
-    accounts: [
-      { label: "GCash", value: "TBD — number / account name" },
-      { label: "Bank Transfer", value: "TBD — bank / account name / account number" }
+    qrCaption: "Scan to send your gift via BPI or GCash",
+    qrNote: "Transfer fees may apply.",
+    qrs: [
+      {
+        label: "BPI",
+        meta: "KKWedding · account ending 589",
+        image: "assets/gifts/bpi-qr.jpg",
+        width: 1260,
+        height: 1494,
+        alt: "BPI InstaPay QR code for KKWEDDING account ending 589"
+      },
+      {
+        label: "GCash",
+        meta: "Mobile ending 0906 485 ••••",
+        image: "assets/gifts/gcash-qr.jpg",
+        width: 828,
+        height: 1180,
+        alt: "GCash InstaPay QR code"
+      }
     ]
   },
 

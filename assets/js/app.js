@@ -96,19 +96,22 @@
 
   /* ---------- Gifts ---------- */
   var gifts = CFG.gifts || {};
-  var giftQr = document.getElementById("giftQrImg");
-  if (giftQr && gifts.qrImage) {
-    giftQr.src = gifts.qrImage;
-  }
-  var giftAccounts = document.getElementById("giftAccounts");
-  if (giftAccounts && Array.isArray(gifts.accounts)) {
-    gifts.accounts.forEach(function (acc) {
-      var row = document.createElement("div");
-      row.className = "gift-row";
-      row.innerHTML =
-        '<span class="gift-label">' + escapeHtml(acc.label || "") + "</span>" +
-        '<span class="gift-value">' + escapeHtml(acc.value || "") + "</span>";
-      giftAccounts.appendChild(row);
+  var giftQrs = document.getElementById("giftQrs");
+  if (giftQrs && Array.isArray(gifts.qrs)) {
+    gifts.qrs.forEach(function (qr, index) {
+      var card = document.createElement("figure");
+      card.className = "gift-qr-card reveal";
+      card.style.setProperty("--delay", (index * 0.08) + "s");
+      var dims = qr.width && qr.height ? ' width="' + qr.width + '" height="' + qr.height + '"' : "";
+      card.innerHTML =
+        '<div class="gift-qr">' +
+        '<img src="' + escapeHtml(qr.image) + '" alt="' + escapeHtml(qr.alt || (qr.label || "Gift") + " QR code") + '"' + dims + ' loading="lazy" decoding="async" />' +
+        '</div>' +
+        '<figcaption class="gift-qr-card-cap">' +
+        '<span class="gift-label">' + escapeHtml(qr.label || "") + "</span>" +
+        '<span class="gift-value">' + escapeHtml(qr.meta || "") + "</span>" +
+        "</figcaption>";
+      giftQrs.appendChild(card);
     });
   }
 

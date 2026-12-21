@@ -2328,3 +2328,70 @@ body {
     font-size: 0.88rem;
   }
 }
+
+/* Gifts — BPI + GCash QR cards */
+.gift-qr-caption-top {
+  margin: 1.6rem 0 0;
+  padding-top: 1.4rem;
+  border-top: 1px dashed rgba(212, 175, 106, 0.35);
+  text-align: center;
+}
+.gift-qrs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+  align-items: start;
+  justify-items: center;
+  margin-top: 1.3rem;
+}
+.gift-qr-card {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+  width: 100%;
+  max-width: 250px;
+}
+.gift-qr-card .gift-qr {
+  width: 100%;
+  max-width: 250px;
+  height: 338px;
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fffdf8;
+  border: 1px solid rgba(212, 175, 106, 0.55);
+  border-radius: 10px;
+  box-shadow: 0 14px 28px -16px rgba(0, 0, 0, 0.65);
+}
+.gift-qr-card .gift-qr img {
+  width: 100%;
+  height: auto;
+  max-height: 100%;
+  object-fit: contain;
+  display: block;
+  border-radius: 6px;
+}
+.gift-qr-card-cap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.12rem;
+  text-align: center;
+}
+.gift-qr-card-cap .gift-label {
+  color: var(--gold);
+}
+.gift-qr-card-cap .gift-value {
+  font-family: var(--serif);
+  font-size: 0.98rem;
+  color: var(--cream);
+}
+@media (max-width: 560px) {
+  .gift-qrs {
+    grid-template-columns: 1fr;
+    gap: 1.6rem;
+  }
+}

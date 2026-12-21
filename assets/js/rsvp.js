@@ -136,11 +136,12 @@
   /* ---------- Success UI ---------- */
   function showSuccess(data) {
     var isYes = data.attending === "yes";
-    successTitle.textContent = isYes ? "We can't wait to celebrate with you!" : "Thank you for letting us know";
+    successTitle.textContent = isYes
+      ? "We’re excited to celebrate with you at Lemuria"
+      : "Thank you for letting us know";
     var guestCount = Math.max(1, parseInt(data.headcount, 10) || 1);
     successText.textContent = isYes
-      ? "Your reply has been received for " + guestCount + (guestCount === 1 ? " guest" : " guests") +
-        ". We'll see you at " + ((CFG.venue && CFG.venue.name) || "the celebration") + " on January 10, 2027."
+      ? "Your reply has been received for " + guestCount + (guestCount === 1 ? " guest." : " guests.")
       : "We'll miss you, but we're so grateful you replied. Sending you love from afar.";
     if (!RSVP.endpoint && !RSVP.rsvpEmail) {
       successText.textContent += " (Preview mode: connect your RSVP endpoint in assets/js/config.js to collect replies.)";
