@@ -87,6 +87,24 @@
     });
   }
 
+  /* ---------- Gifts ---------- */
+  var gifts = CFG.gifts || {};
+  var giftQr = document.getElementById("giftQrImg");
+  if (giftQr && gifts.qrImage) {
+    giftQr.src = gifts.qrImage;
+  }
+  var giftAccounts = document.getElementById("giftAccounts");
+  if (giftAccounts && Array.isArray(gifts.accounts)) {
+    gifts.accounts.forEach(function (acc) {
+      var row = document.createElement("div");
+      row.className = "gift-row";
+      row.innerHTML =
+        '<span class="gift-label">' + escapeHtml(acc.label || "") + "</span>" +
+        '<span class="gift-value">' + escapeHtml(acc.value || "") + "</span>";
+      giftAccounts.appendChild(row);
+    });
+  }
+
   /* ---------- Map link ---------- */
   var mapLink = document.getElementById("mapLink");
   if (mapLink && CFG.venue && CFG.venue.mapUrl) {
@@ -190,7 +208,7 @@
   if (canvas && !reduceMotion) {
     var ctx = canvas.getContext("2d");
     var petals = [];
-    var colors = ["#f3d9d3", "#f6e6d2", "#e7d6ad", "#d9e3d1", "#fff7ee"];
+    var colors = ["#ecd3a0", "#d4af6a", "#f4ead8", "#c7b37e", "#a9bfa4"];
     var width = 0;
     var height = 0;
 

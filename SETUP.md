@@ -8,8 +8,10 @@ Everything editable is in `assets/js/config.js`.
 - **Couple names:** TBD
 - **Date:** Sunday, January 10, 2027 · **5:00 PM**
 - **Venue:** Lemuria Fine Dining, #5 Julieta Circle, Horseshoe Village, Quezon City 1112
-- **Dress code:** Semi-formal · smart casual; wedding colour **olive green**
-  (palette: olive green, wine, champagne gold, dusty lavender — see the site's Dress Code & Palette section)
+- **Dress code:** Semi-formal · smart casual; colours **olive green, champagne, black**
+  (see the site's Dress Code & Palette section)
+- **Design:** Option 1 "The Letter" merged with Option 3 "Emerald Cinema" emerald & champagne-gold scheme.
+- **Gifts:** playful cash-gift note + GCash/bank QR placeholder on the main site
 - **Venue house rules:** no shorts, slippers, tank tops, baseball caps or crew-neck T-shirts
 
 ## 1. Fill in the content
@@ -19,6 +21,7 @@ Open `assets/js/config.js` and update:
 - `couple.a`, `couple.b`, `couple.monogram` (currently TBD)
 - `photos` — drop 4–8 images into `assets/photos/` and list them (JPG/PNG/WebP work)
 - `rsvpDeadline` (currently TBD)
+- `gifts` — replace `qrImage` with the real GCash/bank QR image (`assets/gifts/qr.png`) and fill `accounts` (GCash number/name, bank details); remove `qrNote` once real
 - optional: `message` wording, `venue.mapUrl`
 
 Placeholder photos are SVGs in `assets/photos/` clearly marked "add your photo".

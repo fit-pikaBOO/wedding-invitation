@@ -40,7 +40,7 @@ window.WEDDING_CONFIG = {
 
   /* A short personal note on the letter */
   message:
-    "We are gathering a small circle of the people we love most for an intimate evening of good food, laughter and promises. It would mean the world to us to have you there.",
+    "We are gathering a small circle of the people we love most for an intimate evening of good food, laughter and promises. It would mean the world to us to have you there. (And yes — gifts are appreciated, but between us, cash is our love language. Kidding... mostly. 😉)",
 
   /* RSVP deadline text shown on the RSVP card */
   rsvpDeadline: "Kindly respond by [RSVP deadline TBD]",
@@ -54,39 +54,47 @@ window.WEDDING_CONFIG = {
     { src: "assets/photos/photo-4.svg", caption: "photo 4 — add yours" }
   ],
 
-  /* Attire colour palette: olive green is the wedding colour, plus three
-     hues chosen to suit Lemuria's French-Mediterranean, warm-wood and
-     garden setting. Images are in assets/palette/. */
+  /* Attire colour palette: olive green is the wedding colour, paired with
+     champagne and black for a polished emerald-and-gold evening. Images are
+     in assets/palette/. */
   palette: [
     {
       name: "Olive Green",
       hex: "#6B7A46",
       role: "The wedding colour",
       image: "assets/palette/olive-green.svg",
-      tips: "Wear it as a dress, linen suit or barong, tie, shawl or shirt — a grounded green that glows against the venue's warm wood, candlelight and garden greenery."
+      tips: "For the ladies: olive dresses or jumpsuits. For the guys: olive linen suits, barong or ties. A grounded green that glows against Lemuria's warm wood, candlelight and garden greenery."
     },
     {
-      name: "Wine",
-      hex: "#6E2A33",
-      role: "Evening depth",
-      image: "assets/palette/wine.svg",
-      tips: "A rich burgundy for midi or maxi dresses, suits, barong accents, a pocket square or lip colour. It echoes the wine cellar and balances olive beautifully."
-    },
-    {
-      name: "Champagne Gold",
+      name: "Champagne",
       hex: "#C8A96A",
       role: "Warm light",
       image: "assets/palette/champagne-gold.svg",
-      tips: "Best as a satin dress, barong embroidery, or accessories — shoes, clutch, jewellery, tie. It mirrors the glass ceiling and warm lighting without competing with olive."
+      tips: "For the ladies: champagne satin or chiffon dresses, heels, clutches and jewellery. For the guys: champagne shirts, ties, pocket squares or barong embroidery — it catches the venue's warm lighting beautifully."
     },
     {
-      name: "Dusty Lavender",
-      hex: "#A697B5",
-      role: "Provence softness",
-      image: "assets/palette/dusty-lavender.svg",
-      tips: "A soft nod to the Lavender Room's Provence inspiration: a flowing dress, button-down, tie or floral detail. Pairs gently with olive and smart-casual linens."
+      name: "Black",
+      hex: "#161715",
+      role: "Classic evening",
+      image: "assets/palette/black.svg",
+      tips: "For the guys: black suits, barong or slacks, lifted with olive or champagne accents. For the ladies: a sleek little black dress or black separates with gold jewellery. Semi-formal · smart casual."
     }
   ],
+
+  /* Gift note + GCash / bank transfer QR (replace placeholder assets/details) */
+  gifts: {
+    eyebrow: "With love (and a wink)",
+    title: "A Little Gift Note",
+    message:
+      "Your presence is our favourite present — honestly! But if you're the generous type (and we know some of you lol), a cash gift would be hugely appreciated. Think of it as sponsoring our happily-ever-after... and our first grocery run as newlyweds.",
+    qrImage: "assets/gifts/qr-placeholder.svg",
+    qrCaption: "Scan to send via GCash or bank transfer",
+    qrNote: "QR code placeholder — replace with your GCash / bank QR image and account details.",
+    accounts: [
+      { label: "GCash", value: "TBD — number / account name" },
+      { label: "Bank Transfer", value: "TBD — bank / account name / account number" }
+    ]
+  },
 
   /* RSVP backend.
      endpoint: the Google Apps Script Web App URL from apps-script/Code.gs

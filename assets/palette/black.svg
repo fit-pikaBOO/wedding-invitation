@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340">
+  <defs>
+    <linearGradient id="bk" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b2c2a"/>
+      <stop offset="0.5" stop-color="#161715"/>
+      <stop offset="1" stop-color="#060606"/>
+    </linearGradient>
+    <linearGradient id="bkSheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="480" height="340" fill="url(#bk)"/>
+  <path d="M0 88 C 140 22, 260 148, 480 58 V 340 H 0 Z" fill="#242522" opacity=".9"/>
+  <path d="M0 180 C 150 112, 280 240, 480 150 V 340 H 0 Z" fill="#131412" opacity=".85"/>
+  <path d="M0 262 C 170 198, 310 310, 480 238 V 340 H 0 Z" fill="#070707" opacity=".8"/>
+  <path d="M80 0 C 155 110, 75 230, 215 340 H 280 C 145 230, 225 110, 155 0 Z" fill="url(#bkSheen)" opacity=".55"/>
+  <g fill="none" stroke="#d4af6a" stroke-width="1.8" opacity=".7">
+    <path d="M56 286 C 78 228, 108 190, 156 166"/>
+    <path d="M156 166 q 35 -16 58 8 q -30 26 -58 -8Z"/>
+    <path d="M110 206 q -34 -6 -46 26 q 36 10 46 -26Z"/>
+    <circle cx="388" cy="88" r="34"/>
+    <circle cx="388" cy="88" r="22" stroke-dasharray="2 6"/>
+  </g>
+</svg>

@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#f7f1e5" />
+  <meta name="theme-color" content="#08231c" />
   <title>Wedding Invitation</title>
   <meta name="description" content="Together with their families, they invite you to celebrate their wedding at Lemuria Fine Dining on January 10, 2027." />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Great+Vibes&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/styles.css?v=3" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=4" />
 </head>
 <body class="is-closed">
 
@@ -153,14 +153,36 @@
         <p class="eyebrow">What to wear</p>
         <h3 class="section-title">Dress Code &amp; Palette</h3>
         <p class="palette-intro">
-          Semi-formal · smart casual. <strong>Olive green</strong> is our colour, with three
-          complementary shades chosen for Lemuria's warm, old-world glow. Pick one and wear it your way.
+          Semi-formal · smart casual. <strong>Olive green</strong> is the wedding colour, paired with
+          <strong>champagne</strong> and <strong>black</strong> — a polished palette made for Lemuria's
+          warm, old-world glow. Pick one and wear it your way.
         </p>
       </div>
       <div class="palette-grid" id="paletteGrid"></div>
       <p class="palette-venue-note reveal">
         Lemuria's dress code: no shorts, slippers, tank tops, baseball caps or crew-neck T-shirts.
       </p>
+    </section>
+
+    <!-- Gifts -->
+    <section id="gifts" class="section gift-section">
+      <div class="section-head reveal">
+        <p class="eyebrow" data-bind="gifts.eyebrow"></p>
+        <h3 class="section-title" data-bind="gifts.title"></h3>
+      </div>
+      <div class="gift-card reveal">
+        <p class="gift-text" data-bind="gifts.message"></p>
+        <div class="gift-qr-wrap">
+          <div class="gift-qr">
+            <img id="giftQrImg" alt="GCash or bank transfer QR code" />
+          </div>
+          <div class="gift-qr-info">
+            <p class="gift-qr-caption" data-bind="gifts.qrCaption"></p>
+            <div class="gift-accounts" id="giftAccounts"></div>
+            <p class="gift-qr-note" data-bind="gifts.qrNote"></p>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- RSVP -->
@@ -248,8 +270,8 @@
     </footer>
   </main>
 
-  <script src="assets/js/config.js?v=3"></script>
-  <script src="assets/js/app.js?v=3"></script>
-  <script src="assets/js/rsvp.js?v=3"></script>
+  <script src="assets/js/config.js?v=4"></script>
+  <script src="assets/js/app.js?v=4"></script>
+  <script src="assets/js/rsvp.js?v=4"></script>
 </body>
 </html>
