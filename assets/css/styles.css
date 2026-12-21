@@ -1826,3 +1826,20 @@ body {
   .gift-qr-info { max-width: none; }
   .gift-row { align-items: center; }
 }
+
+/* Full names + hashtag */
+.hero-fullnames {
+  margin: 0.15rem 0 0;
+  font-family: var(--serif);
+  font-size: clamp(0.86rem, 2.2vw, 1.02rem);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cream-soft);
+}
+.footer-hashtag {
+  margin: 0.9rem 0 0;
+  font-family: var(--script);
+  font-size: clamp(1.5rem, 4vw, 1.9rem);
+  color: var(--gold-light);
+  letter-spacing: 0.02em;
+}

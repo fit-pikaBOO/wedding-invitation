@@ -6,10 +6,14 @@
 
 window.WEDDING_CONFIG = {
   couple: {
-    a: "Partner One", // TBD — replace with real name
-    b: "Partner Two", // TBD — replace with real name
-    monogram: "TBD" // TBD — e.g. "J & P"
+    a: "Kenneth",
+    b: "Janina",
+    fullNames: "Ferdinand Kenneth Abad & Janina Krea Pamatmat",
+    monogram: "K & J"
   },
+
+  /* Wedding hashtag shown in the footer */
+  hashtag: "#AbadAboutYou",
 
   /* Shown on the envelope and at the top of the letter */
   invitationLine: "Together with their families",

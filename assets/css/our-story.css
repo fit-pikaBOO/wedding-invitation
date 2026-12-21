@@ -695,3 +695,10 @@ img {
     transform: none;
   }
 }
+
+.footer-hashtag {
+  margin: 0.4rem 0 0;
+  font-family: var(--script);
+  font-size: 1.55rem;
+  color: var(--terracotta-dark);
+}

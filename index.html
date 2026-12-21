@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#08231c" />
   <title>Wedding Invitation</title>
-  <meta name="description" content="Together with their families, they invite you to celebrate their wedding at Lemuria Fine Dining on January 10, 2027." />
+  <meta name="description" content="Together with their families, Ferdinand Kenneth Abad and Janina Krea Pamatmat invite you to celebrate their wedding at Lemuria Fine Dining on January 10, 2027." />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Great+Vibes&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/styles.css?v=5" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=6" />
 </head>
 <body class="is-closed">
 
@@ -71,6 +71,7 @@
           <em>&amp;</em>
           <span data-bind="couple.b"></span>
         </h2>
+        <p class="hero-fullnames" data-bind="couple.fullNames"></p>
         <div class="ornament" aria-hidden="true">
           <span class="ornament-line"></span>
           <svg viewBox="0 0 24 24" class="ornament-leaf"><path d="M12 21c0-7 3-12 9-16-1 8-4 13-9 16Zm0 0c0-5-2-9-6-12 0 6 2 10 6 12Z"/></svg>
@@ -266,12 +267,13 @@
         <span data-bind="couple.a"></span> <em>&amp;</em> <span data-bind="couple.b"></span>
       </p>
       <p class="footer-date">January 10, 2027 · <span data-bind="venue.name"></span></p>
+      <p class="footer-hashtag" data-bind="hashtag"></p>
       <p class="footer-small">Made with love</p>
     </footer>
   </main>
 
-  <script src="assets/js/config.js?v=5"></script>
-  <script src="assets/js/app.js?v=5"></script>
-  <script src="assets/js/rsvp.js?v=5"></script>
+  <script src="assets/js/config.js?v=6"></script>
+  <script src="assets/js/app.js?v=6"></script>
+  <script src="assets/js/rsvp.js?v=6"></script>
 </body>
 </html>
