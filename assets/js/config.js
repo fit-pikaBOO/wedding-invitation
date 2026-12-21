@@ -63,16 +63,16 @@ window.WEDDING_CONFIG = {
        Put images in assets/dress-code/. */
     guide: [
       {
-        image: "assets/dress-code/ladies.png",
-        srcset: "assets/dress-code/ladies-400.webp 400w, assets/dress-code/ladies-800.webp 800w",
+        image: "assets/dress-code/ladies.png?v=2",
+        srcset: "assets/dress-code/ladies-400.webp?v=2 400w, assets/dress-code/ladies-800.webp?v=2 800w",
         width: 800,
         height: 1000,
         alt: "Watercolor dress code illustration for the ladies showing three mannequins: an olive green wrap midi dress with champagne heels, a champagne satin slip dress with gold clutch, and a black wide-leg jumpsuit with gold earrings.",
         caption: "Olive green, champagne, or black — midi dresses, jumpsuits, heels & gold accents."
       },
       {
-        image: "assets/dress-code/gents.png",
-        srcset: "assets/dress-code/gents-400.webp 400w, assets/dress-code/gents-800.webp 800w",
+        image: "assets/dress-code/gents.png?v=2",
+        srcset: "assets/dress-code/gents-400.webp?v=2 400w, assets/dress-code/gents-800.webp?v=2 800w",
         width: 800,
         height: 1000,
         alt: "Watercolor dress code illustration for the gentlemen showing three mannequins: an olive green linen suit with champagne tie, a champagne embroidered barong tagalog with black slacks, and a black suit with olive tie and champagne pocket square.",
