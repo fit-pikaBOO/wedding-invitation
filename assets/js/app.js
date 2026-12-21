@@ -112,18 +112,21 @@
     });
   }
 
-  /* ---------- Venue caricature ---------- */
-  var venueArt = document.getElementById("venueArt");
-  if (venueArt && CFG.venue && CFG.venue.image) {
-    venueArt.src = CFG.venue.image;
-    if (CFG.venue.imageSrcset) {
-      venueArt.setAttribute("srcset", CFG.venue.imageSrcset);
-      venueArt.setAttribute("sizes", "(max-width: 820px) calc(100vw - 2rem), 820px");
+  /* ---------- Venue watercolors (garden + Fleur De Lis) ---------- */
+  function setWatercolorArt(img, src, srcset, alt, width, height) {
+    if (!img || !src) return;
+    img.src = src;
+    if (srcset) {
+      img.setAttribute("srcset", srcset);
+      img.setAttribute("sizes", "(max-width: 760px) calc(100vw - 2rem), 390px");
     }
-    if (CFG.venue.imageAlt) venueArt.alt = CFG.venue.imageAlt;
-    if (CFG.venue.imageWidth) venueArt.setAttribute("width", CFG.venue.imageWidth);
-    if (CFG.venue.imageHeight) venueArt.setAttribute("height", CFG.venue.imageHeight);
+    if (alt) img.alt = alt;
+    if (width) img.setAttribute("width", width);
+    if (height) img.setAttribute("height", height);
   }
+  var v = CFG.venue || {};
+  setWatercolorArt(document.getElementById("gardenArt"), v.gardenImage, v.gardenSrcset, v.gardenAlt, v.gardenWidth, v.gardenHeight);
+  setWatercolorArt(document.getElementById("venueArt"), v.image, v.imageSrcset, v.imageAlt, v.imageWidth, v.imageHeight);
 
   /* ---------- Map link ---------- */
   var mapLink = document.getElementById("mapLink");

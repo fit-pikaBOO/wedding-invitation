@@ -47,33 +47,42 @@ window.WEDDING_CONFIG = {
   venue: {
     name: "Lemuria Fine Dining",
     eventSpace: "Fleur De Lis at Lemuria",
+    gardenName: "The Garden at Lemuria",
     cardScript: "the celebration",
+    gardenScript: "garden ceremony",
+    receptionScript: "reception",
     address: "#5 Julieta Circle, Horseshoe Village",
     city: "Quezon City 1112",
     mapUrl: "https://www.google.com/maps/search/?api=1&query=Lemuria+Fine+Dining+5+Julieta+Circle+Horseshoe+Village+Quezon+City",
-    /* Cute storybook caricature shown under the Details cards */
-    image: "assets/caricature/lemuria.png?v=2",
-    imageSrcset: "assets/caricature/lemuria-800.webp?v=2 800w, assets/caricature/lemuria-1200.webp?v=2 1200w",
+    /* Garden ceremony watercolor */
+    gardenImage: "assets/caricature/lemuria-garden.png?v=1",
+    gardenSrcset: "assets/caricature/lemuria-garden-800.webp?v=1 800w, assets/caricature/lemuria-garden-1200.webp?v=1 1200w",
+    gardenWidth: 1200,
+    gardenHeight: 800,
+    gardenCaption: "Garden ceremony at Lemuria — a lawn aisle lined with white blooms and lanterns under the trees.",
+    gardenAlt: "Watercolor painting of the Lemuria garden wedding setup: rows of wooden cross-back chairs on a lawn aisle lined with white flowers and glowing glass lanterns, leading to a white floral arch and altar table against an ivy-covered wall, with warm string lights overhead and the veranda roof on the right.",
+    /* Fleur De Lis reception watercolor */
+    image: "assets/caricature/lemuria.png?v=3",
+    imageSrcset: "assets/caricature/lemuria-800.webp?v=3 800w, assets/caricature/lemuria-1200.webp?v=3 1200w",
     imageWidth: 1200,
     imageHeight: 800,
-    imageEyebrow: "Find us at Fleur De Lis · Lemuria",
-    imageCaption: "Our reception hall, Fleur De Lis at Lemuria — cream arches, warm lanterns and a ceiling full of garden greenery.",
-    imageAlt: "Cute caricature illustration of Fleur De Lis at Lemuria: a cream-paneled hall with a black coffered ceiling full of greenery, warm lanterns and chandelier, two long tables with white tablecloths, an ornate round mirror with lamps, a black piano, a white sofa, an arched alcove with a screen showing Paris, terracotta tile floor, and two little dogs by the front."
+    imageCaption: "Reception in Fleur De Lis at Lemuria — cream arches, warm lanterns and a ceiling full of garden greenery.",
+    imageAlt: "Watercolor painting of the Fleur De Lis reception hall at Lemuria: cream-paneled walls, black coffered ceiling with garden greenery, warm lanterns and chandeliers, long tables with white cloths and wooden cross-back chairs, ornate round mirror with lamps, black piano, white sofa, arched alcove with the Paris screen, terracotta tile floor and an indoor tree."
   },
 
   dressCode: {
     line: "Dress Code",
     value: "Semi-formal · Smart casual",
-    note: "Olive green is the wedding colour, paired with champagne and black — see the outfit guide below.",
+    note: "Olive green and black for everyone — champagne gold is reserved for our special guests: our ninong, ninang & sponsors.",
     /* Dress code watercolor illustration */
     guide: [
       {
-        image: "assets/dress-code/dress-code.png?v=1",
-        srcset: "assets/dress-code/dress-code-600.webp?v=1 600w, assets/dress-code/dress-code-900.webp?v=1 900w",
+        image: "assets/dress-code/dress-code.png?v=3",
+        srcset: "assets/dress-code/dress-code-600.webp?v=3 600w, assets/dress-code/dress-code-900.webp?v=3 900w",
         width: 900,
         height: 1000,
-        alt: "Watercolor fashion illustration for the dress code: four painted figures wearing an olive green linen suit with champagne tie, a champagne satin slip dress with gold clutch, a black suit with olive tie and champagne pocket square, and an olive green wrap midi dress with champagne heels, on warm cream paper.",
-        caption: "Ladies: wrap dress, satin midi or jumpsuit · Gentlemen: olive linen suit, champagne barong or black suit — paired with champagne gold & black accents."
+        alt: "Watercolor fashion illustration for the dress code: four painted figures on warm cream paper — a man in an olive green suit holding a glass, a woman in a flowing black dress holding a fan, a man in a champagne gold suit with an olive pocket square, and a woman in a flowing olive green dress holding a glass. The caption notes olive green and black for everyone, champagne gold for ninong, ninang and sponsors.",
+        caption: "Olive green & black for everyone · champagne gold is reserved for our ninong, ninang & sponsors."
       }
     ]
   },
