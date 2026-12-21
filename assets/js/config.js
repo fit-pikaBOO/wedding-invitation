@@ -171,7 +171,7 @@ window.WEDDING_CONFIG = {
     endpoint: "https://script.google.com/macros/s/AKfycbzfojmRS3IwuT8td4GqEL9g3J17FAv053hyh1wMbDjAb5Ld924EFvw8K2Qu4eGrH7ok9g/exec",
     rsvpEmail: "",
     requireCode: true, // matches Code.gs REQUIRE_VALID_CODE: guests RSVP via their personal link
-    defaultMaxGuests: 2, // fallback cap if a personal link has no &max=N (Code.gs still enforces the Sheet MaxGuests)
+    defaultMaxGuests: 1, // open mode (requireCode=false) only; code invites get name + MaxGuests from the Sheet
     useLocalDemo: true
   },
 

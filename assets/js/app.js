@@ -22,12 +22,59 @@
       .replace(/'/g, "&#39;");
   }
 
-  /* ---------- Invite link personalization ---------- */
+  /* ---------- Invite link personalization: code-only, resolved from the Sheet ---------- */
   var params = new URLSearchParams(window.location.search);
-  var inviteTo = (params.get("to") || "").trim();
-  var inviteCode = (params.get("code") || params.get("rsvp") || "").trim();
-  var inviteMax = parseInt(params.get("max") || params.get("guests") || "", 10) || 0;
-  window.WEDDING_INVITE = { name: inviteTo, code: inviteCode, max: inviteMax };
+  var inviteCode = (params.get("code") || params.get("rsvp") || "").trim().toUpperCase();
+  window.WEDDING_INVITE = { code: inviteCode, name: "", max: 0, verified: false };
+
+  /* Ignore and strip legacy editable params (to / max / guests) so guest name
+     and seat cap always come from the private Google Sheet row for this code. */
+  if (inviteCode && (params.has("to") || params.has("max") || params.has("guests") || params.has("rsvp"))) {
+    try {
+      window.history.replaceState(
+        null,
+        "",
+        window.location.pathname + "?code=" + encodeURIComponent(inviteCode) + window.location.hash
+      );
+    } catch (e) { /* history unavailable — params are still ignored */ }
+  }
+
+  window.WEDDING_INVITE_READY = (function () {
+    if (!inviteCode) return Promise.resolve({ ok: false, error: "missing_code" });
+    var endpoint = ((CFG.rsvp || {}).endpoint || "").trim();
+    if (!endpoint) return Promise.resolve({ ok: false, error: "no_endpoint" });
+    var lookupUrl = endpoint +
+      (endpoint.indexOf("?") === -1 ? "?" : "&") +
+      "lookup=" + encodeURIComponent(inviteCode) +
+      "&_=" + Date.now();
+
+    return fetch(lookupUrl, { method: "GET", cache: "no-store" })
+      .then(function (res) {
+        if (!res.ok) throw new Error("lookup_http");
+        return res.text();
+      })
+      .then(function (text) {
+        var data;
+        try { data = JSON.parse(text); } catch (e) { throw new Error("lookup_json"); }
+        if (!data || data.ok !== true || !data.name) throw new Error("invalid_code");
+        var maxGuests = parseInt(data.maxGuests, 10);
+        if (!(maxGuests >= 1)) maxGuests = 1;
+        maxGuests = Math.min(10, maxGuests);
+        var profile = { ok: true, name: String(data.name), maxGuests: maxGuests };
+        window.WEDDING_INVITE.name = profile.name;
+        window.WEDDING_INVITE.max = maxGuests;
+        window.WEDDING_INVITE.verified = true;
+        var greeting = document.getElementById("greeting");
+        if (greeting) {
+          greeting.textContent = "Dear " + profile.name + ",";
+          greeting.hidden = false;
+        }
+        return profile;
+      })
+      .catch(function () {
+        return { ok: false, error: "lookup_failed" };
+      });
+  })();
 
   /* ---------- Bind config text ---------- */
   document.querySelectorAll("[data-bind]").forEach(function (el) {
@@ -38,14 +85,6 @@
   var couple = CFG.couple || {};
   if (couple.a && couple.b) {
     document.title = couple.a + " & " + couple.b + " — Wedding Invitation";
-  }
-
-  if (inviteTo) {
-    var greeting = document.getElementById("greeting");
-    if (greeting) {
-      greeting.textContent = "Dear " + inviteTo + ",";
-      greeting.hidden = false;
-    }
   }
 
   /* ---------- Photo strip ---------- */

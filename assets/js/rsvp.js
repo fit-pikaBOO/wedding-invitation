@@ -1,12 +1,15 @@
 /* ------------------------------------------------------------------
    RSVP — on-site reply tied to a personal invite code
+   Name, seat cap (MaxGuests) and code validation all come from the
+   private Google Sheet via the Apps Script lookup. URL params are
+   never trusted for guest name or max guests.
    ------------------------------------------------------------------ */
 (function () {
   "use strict";
 
   var CFG = window.WEDDING_CONFIG || {};
   var RSVP = CFG.rsvp || {};
-  var invite = window.WEDDING_INVITE || { name: "", code: "", max: 0 };
+  var invite = window.WEDDING_INVITE || { code: "", name: "", max: 0 };
 
   var form = document.getElementById("rsvpForm");
   if (!form) return;
@@ -27,33 +30,36 @@
   var plusBtn = document.getElementById("countPlus");
   var headcountHint = document.getElementById("headcountHint");
   var attendingInputs = form.querySelectorAll('input[name="attending"]');
+  var gate = document.getElementById("rsvpGate");
+  var loadingEl = document.getElementById("rsvpLoading");
 
-  /* Maximum guests for this invitation: &max=N from the personal link
-     (built from the Sheet's MaxGuests column). Backend enforces the same cap. */
-  var fallbackMax = parseInt(RSVP.defaultMaxGuests, 10) || 2;
-  var maxGuests = parseInt(invite.max, 10);
-  if (!maxGuests || maxGuests < 1) maxGuests = fallbackMax;
+  var maxGuests = parseInt(RSVP.defaultMaxGuests, 10) || 1;
   maxGuests = Math.min(10, Math.max(1, maxGuests));
   headcountInput.setAttribute("max", String(maxGuests));
   headcountInput.setAttribute("min", "1");
 
   var STORAGE_KEY = "wedding-rsvp:" + (invite.code || "guest");
 
-  /* ---------- Personal invite prefill ---------- */
   if (invite.code) {
     codeInput.value = invite.code;
   }
-  if (invite.name) {
-    nameInput.value = invite.name;
-    nameInput.readOnly = true;
-    inviteNameInput.value = invite.name;
+
+  function showGate(title, text) {
+    if (gate) {
+      var t = gate.querySelector(".rsvp-gate-title");
+      var x = gate.querySelector(".rsvp-gate-text");
+      if (title && t) t.textContent = title;
+      if (text && x) x.textContent = text;
+      gate.hidden = false;
+    }
+    if (loadingEl) loadingEl.hidden = true;
   }
 
   /* ---------- Require personal link when configured ---------- */
   if (RSVP.requireCode && !invite.code) {
     form.hidden = true;
-    var gate = document.getElementById("rsvpGate");
-    if (gate) gate.hidden = false;
+    showGate("Your reply is tied to your personal invitation.",
+      "Please open the private link we sent you to RSVP. If you can't find it, reach out and we'll resend it.");
     return;
   }
 
@@ -78,7 +84,7 @@
     if (headcountHint) {
       headcountHint.textContent = maxGuests === 1
         ? "This invitation is for 1 guest."
-        : "This invitation is for up to " + maxGuests + " guests (including you).";
+        : "Reserved for up to " + maxGuests + " guests including you. Lower the number if fewer will attend.";
     }
   }
 
@@ -93,7 +99,6 @@
   attendingInputs.forEach(function (input) {
     input.addEventListener("change", syncHeadcount);
   });
-  syncHeadcount();
 
   function clampCount(delta) {
     var n = currentCount() + delta;
@@ -164,25 +169,83 @@
   }
 
   /* ---------- Restore previous local reply ---------- */
-  try {
-    var saved = window.localStorage.getItem(STORAGE_KEY);
-    if (saved) {
-      var prev = JSON.parse(saved);
-      if (prev && prev.name) {
-        if (!nameInput.readOnly) nameInput.value = prev.name;
-        var radio = form.querySelector('input[name="attending"][value="' + prev.attending + '"]');
-        if (radio) radio.checked = true;
-        if (prev.headcount) headcountInput.value = prev.headcount;
-        if (prev.note) noteInput.value = prev.note;
-        currentCount();
-        syncHeadcount();
+  function restoreSavedReply() {
+    try {
+      var saved = window.localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        var prev = JSON.parse(saved);
+        if (prev && prev.name) {
+          if (!nameInput.readOnly) nameInput.value = prev.name;
+          var radio = form.querySelector('input[name="attending"][value="' + prev.attending + '"]');
+          if (radio) radio.checked = true;
+          if (prev.headcount) headcountInput.value = prev.headcount;
+          if (prev.note) noteInput.value = prev.note;
+          currentCount();
+          syncHeadcount();
+        }
       }
+    } catch (err) {
+      /* storage unavailable — fine */
     }
-  } catch (err) {
-    /* storage unavailable — fine */
   }
 
-  /* ---------- Parsley-free validation + submit ---------- */
+  /* ---------- Verify personal code against the Google Sheet ---------- */
+  function applyVerifiedGuest(profile) {
+    maxGuests = parseInt(profile.maxGuests, 10);
+    if (!(maxGuests >= 1)) maxGuests = 1;
+    maxGuests = Math.min(10, maxGuests);
+    window.WEDDING_INVITE.name = profile.name;
+    window.WEDDING_INVITE.max = maxGuests;
+    window.WEDDING_INVITE.verified = true;
+    invite = window.WEDDING_INVITE;
+    codeInput.value = invite.code || "";
+    nameInput.value = profile.name;
+    nameInput.readOnly = true;
+    inviteNameInput.value = profile.name;
+    headcountInput.setAttribute("max", String(maxGuests));
+    headcountInput.setAttribute("min", "1");
+    /* Fixed default from the Sheet's MaxGuests column; guests can lower it if fewer attend. */
+    headcountInput.value = String(maxGuests);
+    if (gate) gate.hidden = true;
+    if (loadingEl) loadingEl.hidden = true;
+    form.hidden = false;
+    syncHeadcount();
+    restoreSavedReply();
+    syncHeadcount();
+  }
+
+  function initInvite() {
+    if (!invite.code) {
+      /* Open mode only: requireCode=false */
+      form.hidden = false;
+      syncHeadcount();
+      restoreSavedReply();
+      syncHeadcount();
+      return;
+    }
+
+    form.hidden = true;
+    if (gate) gate.hidden = true;
+    if (loadingEl) loadingEl.hidden = false;
+
+    var ready = window.WEDDING_INVITE_READY;
+    if (!ready || typeof ready.then !== "function") {
+      ready = Promise.resolve({ ok: false, error: "lookup_missing" });
+    }
+    ready.then(function (profile) {
+      if (!profile || !profile.ok) {
+        showGate("We couldn’t verify that invitation.",
+          "Please check that you opened your personal link, or message us and we’ll resend it.");
+        return;
+      }
+      applyVerifiedGuest(profile);
+    }).catch(function () {
+      showGate("We couldn’t verify that invitation.",
+        "Please check that you opened your personal link, or message us and we’ll resend it.");
+    });
+  }
+
+  /* ---------- Validation + submit ---------- */
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     showError("");
@@ -262,4 +325,6 @@
       showSuccess(data);
     }, 550);
   });
+
+  initInvite();
 })();

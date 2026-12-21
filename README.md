@@ -20,8 +20,9 @@ swapped or blended when Jhet picks explicitly.
 
 ## Planned RSVP (surprise!)
 - On-site RSVP form (names, attending / regrets, headcount, note) styled as part of the letter.
-- Personal invite links: `/invite/?to=<name>&code=<code>` → envelope greets the guest by name,
-  RSVP pre-tied to their row (prevents random submissions, feels bespoke).
+- Personal invite links: `/invite/?code=<code>` → the site looks up the guest name and
+  MaxGuests from the private Google Sheet by code, greets them by name, and ties their RSVP to their row.
+  Guest name and seat cap are never read from editable URL params.
 - Storage without a server: Google Apps Script Web App bound to a **private** Google Sheet
   (owned by Jhet's Google account) + email notification to Jhet on each RSVP; no-cors POST
   from the static site. Fallback: Formspree / Google Form endpoint if Jhet prefers zero setup.

@@ -4,7 +4,9 @@
  * Security model:
  * - The guest list and RSVPs live ONLY in this private Sheet. Nothing is
  *   published to the website repo.
- * - The web app endpoint accepts RSVP fields only; doGet exposes no data.
+ * - The web app endpoint accepts RSVP fields only; doGet exposes either a static
+ *   health string or a single guest's name + MaxGuests for an exact valid code
+ *   (the secret in the personal link). It never lists guests or RSVP data.
  * - Invite codes are checked against the Guests sheet. By default a reply
  *   without a valid invite code is rejected (REQUIRE_VALID_CODE = true).
  * - Headcount is capped at the guest's MaxGuests value from the Guests sheet.
@@ -28,7 +30,16 @@ var SETTINGS = {
   MAX_HEADCOUNT: 10
 };
 
-function doGet() {
+function doGet(e) {
+  var p = (e && e.parameter) || {};
+  var lookup = clean(p.lookup || p.code).toUpperCase().slice(0, 64);
+  if (lookup) {
+    var ss = SpreadsheetApp.getActiveSpreadsheet();
+    var guests = ss.getSheetByName(SETTINGS.GUESTS_SHEET);
+    var guest = findGuest(guests, lookup);
+    if (!guest) return json({ ok: false, error: "invalid_code" });
+    return json({ ok: true, name: guest.name, maxGuests: guest.maxGuests });
+  }
   return ContentService.createTextOutput("Wedding RSVP endpoint is live.")
     .setMimeType(ContentService.MimeType.TEXT);
 }
@@ -73,7 +84,7 @@ function doPost(e) {
       headcount = 0;
     } else {
       if (headcount < 1) headcount = 1;
-      var cap = verified && guest.maxGuests > 0 ? guest.maxGuests : SETTINGS.MAX_HEADCOUNT;
+      var cap = verified ? guest.maxGuests : SETTINGS.MAX_HEADCOUNT;
       if (headcount > cap) headcount = cap;
     }
 
@@ -135,10 +146,13 @@ function findGuest(sheet, code) {
   for (var i = 1; i < rows.length; i++) {
     var rowCode = String(rows[i][0] || "").trim().toUpperCase();
     if (rowCode && rowCode === code) {
+      var maxGuests = parseInt(rows[i][2], 10);
+      if (!(maxGuests >= 1)) maxGuests = 1;
+      if (maxGuests > SETTINGS.MAX_HEADCOUNT) maxGuests = SETTINGS.MAX_HEADCOUNT;
       return {
         row: i + 1,
         name: String(rows[i][1] || "").trim(),
-        maxGuests: parseInt(rows[i][2], 10) || 0
+        maxGuests: maxGuests
       };
     }
   }
@@ -175,4 +189,8 @@ function clean(value) {
 
 function text(value) {
   return ContentService.createTextOutput(value).setMimeType(ContentService.MimeType.TEXT);
+}
+
+function json(value) {
+  return ContentService.createTextOutput(JSON.stringify(value)).setMimeType(ContentService.MimeType.JSON);
 }

@@ -7,7 +7,9 @@
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
   <script>
     (function () {
-      var q = window.location.search || "";
+      var p = new URLSearchParams(window.location.search || "");
+      var code = (p.get("code") || p.get("rsvp") || "").trim().toUpperCase();
+      var q = code ? "?code=" + encodeURIComponent(code) : "";
       window.location.replace("../index.html" + q);
     })();
   </script>

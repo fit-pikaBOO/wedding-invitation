@@ -66,6 +66,8 @@ Real couple photos live in `assets/photos/`. Guest names/codes never go in this 
    "Google hasn't verified this app", click **Advanced → Go to (project name) (unsafe)** —
    it is your own script, so this is expected. Allow the requested permissions
    (Sheets + Gmail send for notifications).
+   When you later update `Code.gs`, use **Deploy → Manage deployments → Edit → Version: New version → Deploy**
+   (keep *Execute as: Me* and *Who has access: Anyone*).
 4. Copy the **Web app URL** (ends in `/exec`).
 5. Paste it into `assets/js/config.js` → `rsvp.endpoint: "https://script.google.com/macros/s/…/exec"`.
 
@@ -91,8 +93,9 @@ Quick check: open the `/exec` URL in a browser. It should show
 
    It prints `name → code → link`. Paste the generated codes into the `Guests` tab.
 3. Send each guest their personal link privately (Messenger/WhatsApp/email).
-   `/invite/?to=<name>&code=<code>` opens the envelope, greets them by name, locks their name,
-   and ties their reply to their code.
+   `/invite/?code=<code>` opens the envelope, fetches the guest's name + MaxGuests from the
+   private `Guests` tab by code, locks their name, and ties their reply to their code.
+   Guest name and seat cap are never taken from editable URL parameters.
 
 **Fallback:** leave `rsvp.endpoint` empty and set `rsvp.rsvpEmail` — the form opens a
 prefilled email instead. With neither set, the form runs in local preview mode.
@@ -116,7 +119,7 @@ prefilled email instead. With neither set, the form runs in local preview mode.
 ```bash
 python3 -m http.server 8000
 # personal link preview:
-# open http://localhost:8000/invite/?to=Guest%20Name&code=DEMO-101
+# open http://localhost:8000/invite/?code=DEMO-101 (requires deployed lookup in Code.gs)
 ```
 
 ## 4. GitHub Pages (live)
@@ -126,7 +129,9 @@ Hosted from the personal GitHub account **fit-pikaBOO** only:
 `https://fit-pikaboo.github.io/wedding-invitation/`.
 
 - Branch `main`, folder `/ (root)`, `.nojekyll` included.
-- Personal invite links: `https://fit-pikaboo.github.io/wedding-invitation/invite/?to=<name>&code=<code>`.
+- Personal invite links: `https://fit-pikaboo.github.io/wedding-invitation/invite/?code=<code>`.
+- Guest lookup: Apps Script `doGet?lookup=<code>` returns only `{ok,name,maxGuests}` for an exact valid code;
+  it never lists guests or RSVP data. Redeploy a new Apps Script version after changing `Code.gs`.
 - Use `GH_TOKEN=$(gh auth token --user fit-pikaBOO) gh ...` for repo operations (never switch the global gh account).
 - Private guest CSV / sheet / links stay outside this repo (`.gitignore` excludes them).
 

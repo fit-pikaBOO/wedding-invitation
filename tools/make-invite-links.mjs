@@ -8,7 +8,8 @@
  *   Maria Santos,WED-101
  *   Ana & Ben Reyes          <- blank code: a strong random code is generated
  *
- * Output columns (tab-separated): name, code, personal link.
+ * Output columns (tab-separated): name, code, personal code-only link.
+ * The site resolves guest name and MaxGuests from the private Google Sheet by code.
  * Paste the name + generated codes into the private Guests sheet.
  * Do NOT commit the CSV or the output — they contain guest names.
  */
@@ -67,11 +68,6 @@ for (const line of rows) {
   let code = (cols[1] || "").toUpperCase();
   if (!name) continue;
   if (!code) code = generateCode();
-  const url =
-    base +
-    "invite/?to=" +
-    encodeURIComponent(name) +
-    "&code=" +
-    encodeURIComponent(code);
+  const url = base + "invite/?code=" + encodeURIComponent(code);
   console.log(`${name}\t${code}\t${url}`);
 }
