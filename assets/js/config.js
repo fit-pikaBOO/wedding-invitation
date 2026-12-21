@@ -62,25 +62,16 @@ window.WEDDING_CONFIG = {
   dressCode: {
     line: "Dress Code",
     value: "Semi-formal · Smart casual",
-    note: "Our colour is olive green — see the palette below.",
-    /* Outfit guide images shown in the Dress Code & Palette section.
-       Put images in assets/dress-code/. */
+    note: "Olive green is the wedding colour, paired with champagne and black — see the outfit guide below.",
+    /* Dress code watercolor illustration */
     guide: [
       {
-        image: "assets/dress-code/ladies.png?v=3",
-        srcset: "assets/dress-code/ladies-400.webp?v=3 400w, assets/dress-code/ladies-800.webp?v=3 800w",
-        width: 800,
+        image: "assets/dress-code/dress-code.png?v=1",
+        srcset: "assets/dress-code/dress-code-600.webp?v=1 600w, assets/dress-code/dress-code-900.webp?v=1 900w",
+        width: 900,
         height: 1000,
-        alt: "Watercolor fashion illustration for the ladies showing three painted figures: one in an olive green wrap midi dress with champagne heels, one in a champagne satin slip dress with gold clutch, and one in a black wide-leg jumpsuit with gold accessories.",
-        caption: "Olive green, champagne, or black — midi dresses, jumpsuits, heels & gold accents."
-      },
-      {
-        image: "assets/dress-code/gents.png?v=3",
-        srcset: "assets/dress-code/gents-400.webp?v=3 400w, assets/dress-code/gents-800.webp?v=3 800w",
-        width: 800,
-        height: 1000,
-        alt: "Watercolor fashion illustration for the gentlemen showing three painted figures: one in an olive green linen suit with champagne tie, one in a champagne embroidered barong tagalog with black slacks, and one in a black suit with olive tie and champagne pocket square.",
-        caption: "Olive linen suits, an embroidered barong, or a black suit lifted with olive & champagne."
+        alt: "Watercolor fashion illustration for the dress code: four painted figures wearing an olive green linen suit with champagne tie, a champagne satin slip dress with gold clutch, a black suit with olive tie and champagne pocket square, and an olive green wrap midi dress with champagne heels, on warm cream paper.",
+        caption: "Ladies: wrap dress, satin midi or jumpsuit · Gentlemen: olive linen suit, champagne barong or black suit — paired with champagne gold & black accents."
       }
     ]
   },
@@ -104,33 +95,6 @@ window.WEDDING_CONFIG = {
     { src: "assets/photos/costume-street.jpg", srcset: "assets/photos/costume-street-400.webp 400w, assets/photos/costume-street-800.webp 800w", width: 800, height: 1067, caption: "hand in hand" },
     { src: "assets/photos/paint-studio.jpg", srcset: "assets/photos/paint-studio-400.webp 400w, assets/photos/paint-studio-800.webp 800w", width: 800, height: 1067, caption: "sip, paint, laugh" },
     { src: "assets/photos/dogs.jpg", srcset: "assets/photos/dogs-400.webp 400w, assets/photos/dogs-800.webp 800w", width: 800, height: 1067, caption: "our furry VIPs" }
-  ],
-
-  /* Attire colour palette: olive green is the wedding colour, paired with
-     champagne and black for a polished emerald-and-gold evening. Images are
-     in assets/palette/. */
-  palette: [
-    {
-      name: "Olive Green",
-      hex: "#6B7A46",
-      role: "The wedding colour",
-      image: "assets/palette/olive-green.svg",
-      tips: "For the ladies: olive dresses or jumpsuits. For the guys: olive linen suits, barong or ties. A grounded green that glows against Lemuria's warm wood, candlelight and garden greenery."
-    },
-    {
-      name: "Champagne",
-      hex: "#C8A96A",
-      role: "Warm light",
-      image: "assets/palette/champagne-gold.svg",
-      tips: "For the ladies: champagne satin or chiffon dresses, heels, clutches and jewellery. For the guys: champagne shirts, ties, pocket squares or barong embroidery — it catches the venue's warm lighting beautifully."
-    },
-    {
-      name: "Black",
-      hex: "#161715",
-      role: "Classic evening",
-      image: "assets/palette/black.svg",
-      tips: "For the guys: black suits, barong or slacks, lifted with olive or champagne accents. For the ladies: a sleek little black dress or black separates with gold jewellery. Semi-formal · smart casual."
-    }
   ],
 
   /* Gift note + GCash / bank transfer QR (replace placeholder assets/details) */
