@@ -40,7 +40,7 @@ window.WEDDING_CONFIG = {
 
   /* A short personal note on the letter */
   message:
-    "We are gathering a small circle of the people we love most for an intimate evening of good food, laughter and promises. It would mean the world to us to have you there. (And yes — gifts are appreciated, but between us, cash is our love language. Kidding... mostly. 😉)",
+    "We are gathering a small circle of the people we love most for an intimate evening of good food, laughter and promises. It would mean the world to us to have you there. (Our furry VIPs Pippa & Zoey are supervising quality control. And yes — gifts are appreciated, but between us, cash is our love language. Kidding... mostly. 😉)",
 
   /* RSVP deadline text shown on the RSVP card */
   rsvpDeadline: "Kindly respond by [RSVP deadline TBD]",
@@ -48,10 +48,14 @@ window.WEDDING_CONFIG = {
   /* Photos: 4–8 items. Put real images in assets/photos/ and list them here.
      Caption is shown on the polaroid. */
   photos: [
-    { src: "assets/photos/photo-1.svg", caption: "photo 1 — add yours" },
-    { src: "assets/photos/photo-2.svg", caption: "photo 2 — add yours" },
-    { src: "assets/photos/photo-3.svg", caption: "photo 3 — add yours" },
-    { src: "assets/photos/photo-4.svg", caption: "photo 4 — add yours" }
+    { src: "assets/photos/engagement.jpg", caption: "she said yes" },
+    { src: "assets/photos/kiss.jpg", caption: "forever starts here" },
+    { src: "assets/photos/beach.jpg", caption: "our happy place" },
+    { src: "assets/photos/mountain.jpg", caption: "little adventures" },
+    { src: "assets/photos/waterfall.jpg", caption: "playing dress-up" },
+    { src: "assets/photos/costume-street.jpg", caption: "hand in hand" },
+    { src: "assets/photos/paint-studio.jpg", caption: "sip, paint, laugh" },
+    { src: "assets/photos/dogs.jpg", caption: "our furry VIPs" }
   ],
 
   /* Attire colour palette: olive green is the wedding colour, paired with
