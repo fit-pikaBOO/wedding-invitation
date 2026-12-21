@@ -26,7 +26,8 @@
   var params = new URLSearchParams(window.location.search);
   var inviteTo = (params.get("to") || "").trim();
   var inviteCode = (params.get("code") || params.get("rsvp") || "").trim();
-  window.WEDDING_INVITE = { name: inviteTo, code: inviteCode };
+  var inviteMax = parseInt(params.get("max") || params.get("guests") || "", 10) || 0;
+  window.WEDDING_INVITE = { name: inviteTo, code: inviteCode, max: inviteMax };
 
   /* ---------- Bind config text ---------- */
   document.querySelectorAll("[data-bind]").forEach(function (el) {

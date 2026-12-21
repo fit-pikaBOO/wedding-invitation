@@ -1954,3 +1954,35 @@ body {
     gap: 1.4rem;
   }
 }
+
+/* Guest count stepper: locked to invitation max */
+.stepper input {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+.stepper input::-webkit-outer-spin-button,
+.stepper input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.stepper input[readonly] {
+  background: transparent;
+  color: var(--cream);
+  cursor: default;
+}
+.stepper-btn:disabled {
+  opacity: 0.32;
+  cursor: not-allowed;
+}
+.stepper-btn:disabled:hover {
+  background: rgba(212, 175, 106, 0.1);
+}
+.field-hint {
+  margin: 0.15rem 0 0;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--cream-soft);
+  opacity: 0.82;
+}

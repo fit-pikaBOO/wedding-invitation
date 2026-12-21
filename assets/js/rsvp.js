@@ -6,7 +6,7 @@
 
   var CFG = window.WEDDING_CONFIG || {};
   var RSVP = CFG.rsvp || {};
-  var invite = window.WEDDING_INVITE || { name: "", code: "" };
+  var invite = window.WEDDING_INVITE || { name: "", code: "", max: 0 };
 
   var form = document.getElementById("rsvpForm");
   if (!form) return;
@@ -25,7 +25,17 @@
   var editBtn = document.getElementById("editRsvp");
   var minusBtn = document.getElementById("countMinus");
   var plusBtn = document.getElementById("countPlus");
+  var headcountHint = document.getElementById("headcountHint");
   var attendingInputs = form.querySelectorAll('input[name="attending"]');
+
+  /* Maximum guests for this invitation: &max=N from the personal link
+     (built from the Sheet's MaxGuests column). Backend enforces the same cap. */
+  var fallbackMax = parseInt(RSVP.defaultMaxGuests, 10) || 2;
+  var maxGuests = parseInt(invite.max, 10);
+  if (!maxGuests || maxGuests < 1) maxGuests = fallbackMax;
+  maxGuests = Math.min(10, Math.max(1, maxGuests));
+  headcountInput.setAttribute("max", String(maxGuests));
+  headcountInput.setAttribute("min", "1");
 
   var STORAGE_KEY = "wedding-rsvp:" + (invite.code || "guest");
 
@@ -53,15 +63,31 @@
     return checked ? checked.value : "";
   }
 
+  function currentCount() {
+    var n = parseInt(headcountInput.value, 10);
+    if (isNaN(n) || n < 1) n = 1;
+    if (n > maxGuests) n = maxGuests;
+    headcountInput.value = String(n);
+    return n;
+  }
+
+  function updateStepper() {
+    var n = currentCount();
+    if (minusBtn) minusBtn.disabled = n <= 1;
+    if (plusBtn) plusBtn.disabled = n >= maxGuests;
+    if (headcountHint) {
+      headcountHint.textContent = maxGuests === 1
+        ? "This invitation is for 1 guest."
+        : "This invitation is for up to " + maxGuests + " guests (including you).";
+    }
+  }
+
   function syncHeadcount() {
     var v = attendingValue();
     var show = v === "yes";
     headcountField.hidden = !show;
     headcountField.style.display = show ? "" : "none";
-    if (show) {
-      var n = parseInt(headcountInput.value, 10);
-      if (!n || n < 1) headcountInput.value = "1";
-    }
+    if (show) updateStepper();
   }
 
   attendingInputs.forEach(function (input) {
@@ -70,13 +96,15 @@
   syncHeadcount();
 
   function clampCount(delta) {
-    var n = parseInt(headcountInput.value, 10) || 1;
-    var max = parseInt(headcountInput.getAttribute("max"), 10) || 10;
-    n = Math.min(max, Math.max(1, n + delta));
+    var n = currentCount() + delta;
+    n = Math.min(maxGuests, Math.max(1, n));
     headcountInput.value = String(n);
+    updateStepper();
   }
   if (minusBtn) minusBtn.addEventListener("click", function () { clampCount(-1); });
   if (plusBtn) plusBtn.addEventListener("click", function () { clampCount(1); });
+  headcountInput.addEventListener("input", updateStepper);
+  headcountInput.addEventListener("change", updateStepper);
 
   /* ---------- Error helper ---------- */
   function showError(msg) {
@@ -96,7 +124,7 @@
     return {
       name: (nameInput.value || "").trim(),
       attending: attending,
-      headcount: attending === "yes" ? String(parseInt(headcountInput.value, 10) || 1) : "0",
+      headcount: attending === "yes" ? String(Math.min(maxGuests, Math.max(1, parseInt(headcountInput.value, 10) || 1))) : "0",
       note: (noteInput.value || "").trim(),
       code: codeInput.value || "",
       inviteName: inviteNameInput.value || "",
@@ -145,6 +173,7 @@
         if (radio) radio.checked = true;
         if (prev.headcount) headcountInput.value = prev.headcount;
         if (prev.note) noteInput.value = prev.note;
+        currentCount();
         syncHeadcount();
       }
     }
