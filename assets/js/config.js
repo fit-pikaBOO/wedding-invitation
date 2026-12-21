@@ -26,6 +26,13 @@ window.WEDDING_CONFIG = {
     }
   },
 
+  /* Wedding party */
+  weddingParty: [
+    { role: "Mother of the Bride", name: "Jeannie Pamatmat" },
+    { role: "Man of Honor", name: "Van Pamatmat" },
+    { role: "Best Woman", name: "Maricar Abad" }
+  ],
+
   /* Shown on the envelope and at the top of the letter */
   invitationLine: "Together with their families",
   requestLine: "request the pleasure of your company",

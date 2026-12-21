@@ -115,6 +115,21 @@
     });
   }
 
+  /* ---------- Wedding party ---------- */
+  var partyGrid = document.getElementById("partyGrid");
+  if (partyGrid && Array.isArray(CFG.weddingParty)) {
+    CFG.weddingParty.forEach(function (person, index) {
+      var card = document.createElement("article");
+      card.className = "party-card reveal";
+      card.style.setProperty("--delay", (index * 0.08) + "s");
+      card.innerHTML =
+        '<span class="party-mark" aria-hidden="true">✦</span>' +
+        '<p class="party-role">' + escapeHtml(person.role || "") + "</p>" +
+        '<h4 class="party-name">' + escapeHtml(person.name || "") + "</h4>";
+      partyGrid.appendChild(card);
+    });
+  }
+
   /* ---------- Venue watercolors (garden + Fleur De Lis) ---------- */
   function setWatercolorArt(img, src, srcset, alt, width, height) {
     if (!img || !src) return;
