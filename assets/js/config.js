@@ -15,7 +15,7 @@ window.WEDDING_CONFIG = {
   },
 
   /* Wedding hashtag shown in the footer */
-  hashtag: "#AbadAboutYou",
+  hashtag: "#NotAbadChoiceForKrea",
 
   /* The couple's dogs — Pippa the terrier & Zoey the shih tzu (cute caricatures used in the falling animation) */
   pets: {
@@ -78,12 +78,12 @@ window.WEDDING_CONFIG = {
     address: "#5 Julieta Circle, Horseshoe Village",
     city: "Quezon City 1112",
     mapUrl: "https://www.google.com/maps/search/?api=1&query=Lemuria+Fine+Dining+5+Julieta+Circle+Horseshoe+Village+Quezon+City",
-    /* Lemuria entrance gate watercolor */
-    gateImage: "assets/caricature/lemuria-gate.png?v=1",
-    gateSrcset: "assets/caricature/lemuria-gate-800.webp?v=1 800w, assets/caricature/lemuria-gate-1200.webp?v=1 1200w",
+    /* Lemuria house & courtyard at dusk watercolor */
+    gateImage: "assets/caricature/lemuria-house.png?v=1",
+    gateSrcset: "assets/caricature/lemuria-house-800.webp?v=1 800w, assets/caricature/lemuria-house-1200.webp?v=1 1200w",
     gateWidth: 1200,
     gateHeight: 805,
-    gateAlt: "Watercolor painting of the actual Lemuria entrance gate: a dark wooden slatted garden gate under lush green trees, a warm stone wall with a wooden Lemuria sign and number 5, and a stone path leading into the garden with glowing path lights.",
+    gateAlt: "Watercolor painting of the Lemuria house and courtyard at dusk: a cream two-storey house with terracotta roof, warm glowing yellow windows, wooden balcony, green arched door, terracotta steps, stone courtyard with potted flowers, garden bench, café table, glowing string lights, lanterns, lush trees and a crescent moon in a starry blue sky.",
     /* Garden ceremony watercolor */
     gardenImage: "assets/caricature/lemuria-garden.png?v=2",
     gardenSrcset: "assets/caricature/lemuria-garden-800.webp?v=2 800w, assets/caricature/lemuria-garden-1200.webp?v=2 1200w",

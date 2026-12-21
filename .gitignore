@@ -9,5 +9,3 @@ private/
 .playwright-mcp/
 .DS_Store
 
-# Print build render artifacts
-tools/print-build/render/

@@ -1455,32 +1455,6 @@ body.is-open .letter {
   color: var(--ink-soft);
 }
 
-.footer-print {
-  margin: 1.1rem 0 0;
-  font-family: var(--serif);
-  font-size: 0.95rem;
-  color: var(--ink-soft);
-}
-
-.footer-print a {
-  color: var(--gold-deep);
-  text-decoration: none;
-  border-bottom: 1px solid rgba(185, 150, 96, 0.55);
-  padding-bottom: 1px;
-  transition: color 0.2s ease, border-color 0.2s ease;
-}
-
-.footer-print a:hover,
-.footer-print a:focus-visible {
-  color: var(--sage-deep);
-  border-color: var(--sage-deep);
-}
-
-.footer-print span {
-  margin: 0 0.45rem;
-  color: var(--gold);
-}
-
 .footer-small {
   margin: 1.4rem 0 0;
   font-size: 0.66rem;
@@ -1854,11 +1828,6 @@ body {
 .footer-names { color: var(--gold-light); }
 .footer-names em { color: var(--gold); }
 .footer-date { color: var(--cream-soft); }
-.footer-print { color: var(--cream-soft); }
-.footer-print a { color: var(--gold-light); border-bottom-color: rgba(212, 175, 106, 0.55); }
-.footer-print a:hover,
-.footer-print a:focus-visible { color: var(--cream); border-color: var(--gold-light); }
-.footer-print span { color: var(--gold); }
 .footer-small { color: var(--cream-soft); opacity: 0.7; }
 
 /* Responsive fix for 3-col palette / gift QR */
