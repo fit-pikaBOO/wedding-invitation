@@ -37,11 +37,15 @@ window.WEDDING_CONFIG = {
     displayDate: "Sunday, the Tenth of January",
     displayYear: "Two Thousand Twenty-Seven",
     displayTime: "Four o'clock in the afternoon",
-    timeNote: "Event begins at 4:00 PM"
+    timeNote: "Event begins at 4:00 PM",
+    displayShortDate: "Sunday, January 10, 2027",
+    displayShortTime: "4:00 PM"
   },
 
   venue: {
     name: "Lemuria Fine Dining",
+    eventSpace: "Fleur De Lis at Lemuria",
+    cardScript: "the celebration",
     address: "#5 Julieta Circle, Horseshoe Village",
     city: "Quezon City 1112",
     mapUrl: "https://www.google.com/maps/search/?api=1&query=Lemuria+Fine+Dining+5+Julieta+Circle+Horseshoe+Village+Quezon+City",
@@ -51,7 +55,7 @@ window.WEDDING_CONFIG = {
     imageWidth: 1200,
     imageHeight: 800,
     imageEyebrow: "Find us at Fleur De Lis · Lemuria",
-    imageCaption: "A little caricature of our reception hall, Fleur De Lis at Lemuria — cream arches, warm lanterns, long tables and a ceiling full of garden greenery.",
+    imageCaption: "Our reception hall, Fleur De Lis at Lemuria — cream arches, warm lanterns and a ceiling full of garden greenery.",
     imageAlt: "Cute caricature illustration of Fleur De Lis at Lemuria: a cream-paneled hall with a black coffered ceiling full of greenery, warm lanterns and chandelier, two long tables with white tablecloths, an ornate round mirror with lamps, a black piano, a white sofa, an arched alcove with a screen showing Paris, terracotta tile floor, and two little dogs by the front."
   },
 
