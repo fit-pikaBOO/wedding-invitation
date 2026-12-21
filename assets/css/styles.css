@@ -2215,7 +2215,7 @@ body {
   max-width: 760px;
 }
 .attire-card img {
-  aspect-ratio: 9 / 10;
+  aspect-ratio: 29 / 36;
 }
 @media (max-width: 760px) {
   .attire-guide {
