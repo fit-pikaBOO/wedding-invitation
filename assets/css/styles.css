@@ -2490,3 +2490,51 @@ body {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+/* Ninongs & Ninangs */
+.sponsors-block {
+  margin-top: 2.7rem;
+  text-align: center;
+}
+.sponsors-title {
+  margin: 0;
+  font-family: var(--script);
+  font-weight: 400;
+  font-size: clamp(2.1rem, 4.6vw, 2.75rem);
+  line-height: 1.1;
+  color: var(--gold-light);
+}
+.sponsors-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem 1.2rem;
+  max-width: 760px;
+  margin: 1.25rem auto 0;
+}
+.sponsor-card {
+  padding: 1.05rem 1.1rem;
+  background: linear-gradient(180deg, rgba(13, 49, 39, 0.88), rgba(8, 35, 28, 0.94));
+  border: 1px solid rgba(212, 175, 106, 0.3);
+  border-radius: 8px;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(1.12rem, 2.4vw, 1.28rem);
+  line-height: 1.45;
+  letter-spacing: 0.03em;
+  color: var(--cream);
+}
+.sponsor-card .amp {
+  color: var(--gold);
+  font-style: italic;
+  padding: 0 0.12em;
+}
+@media (max-width: 600px) {
+  .sponsors-grid {
+    grid-template-columns: 1fr;
+    max-width: 400px;
+    gap: 0.8rem;
+  }
+  .sponsors-block {
+    margin-top: 2.2rem;
+  }
+}

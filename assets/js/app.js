@@ -130,6 +130,22 @@
     });
   }
 
+  /* ---------- Ninongs & Ninangs ---------- */
+  var sponsorsGrid = document.getElementById("sponsorsGrid");
+  if (sponsorsGrid && Array.isArray(CFG.sponsors)) {
+    CFG.sponsors.forEach(function (group) {
+      if (!Array.isArray(group) || !group.length) return;
+      var parts = group.map(function (n) { return escapeHtml(n); });
+      var text = parts.length === 1
+        ? parts[0]
+        : parts.slice(0, -1).join(", ") + ' <span class="amp">&amp;</span> ' + parts[parts.length - 1];
+      var card = document.createElement("div");
+      card.className = "sponsor-card";
+      card.innerHTML = text;
+      sponsorsGrid.appendChild(card);
+    });
+  }
+
   /* ---------- Venue watercolors (garden + Fleur De Lis) ---------- */
   function setWatercolorArt(img, src, srcset, alt, width, height) {
     if (!img || !src) return;

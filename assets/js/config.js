@@ -33,6 +33,14 @@ window.WEDDING_CONFIG = {
     { role: "Best Woman", name: "Maricar Abad" }
   ],
 
+  /* Ninongs & Ninangs */
+  sponsors: [
+    ["Marilyn Parinas", "Bill Parinas"],
+    ["Alec Dy-Liacco", "Myn Dy-Liacco"],
+    ["Alma Alvarez", "Aries Alvarez"],
+    ["Lorna Concio", "Eduardo Elca", "Filipinas Bonagua"]
+  ],
+
   /* Falling decorative florals */
   floral: {
     lily: "assets/caricature/white-lily.svg"
