@@ -79,11 +79,11 @@ window.WEDDING_CONFIG = {
     city: "Quezon City 1112",
     mapUrl: "https://www.google.com/maps/search/?api=1&query=Lemuria+Fine+Dining+5+Julieta+Circle+Horseshoe+Village+Quezon+City",
     /* Lemuria house & courtyard at dusk watercolor */
-    gateImage: "assets/caricature/lemuria-house.png?v=2",
-    gateSrcset: "assets/caricature/lemuria-house-800.webp?v=2 800w, assets/caricature/lemuria-house-1200.webp?v=2 1200w",
-    gateWidth: 1200,
-    gateHeight: 805,
-    gateAlt: "Watercolor painting of the Lemuria house courtyard at night: a cream two-storey house with terracotta tile roof, warm glowing windows and wall lanterns, wooden balcony over a green arched door, terracotta steps rising on the right, tall wooden slat fence draped with vines, large leafy tree, black lamp posts along the stone courtyard, a small pond edged with terracotta pots and a garden bench.",
+    gateImage: "assets/caricature/lemuria-house.png?v=3",
+    gateSrcset: "assets/caricature/lemuria-house-800.webp?v=3 800w, assets/caricature/lemuria-house-928.webp?v=3 928w",
+    gateWidth: 928,
+    gateHeight: 619,
+    gateAlt: "Storybook watercolor painting of the Lemuria house at night: a warm cream two-storey house with terracotta tile roof, glowing lanterns and café table on the left, wooden balcony above a green arched door, patterned staircase rising on the right, tall wooden slat fence draped with lush vines, large leafy tree, black street lamps, potted plants and a stone courtyard.",
     /* Garden ceremony watercolor */
     gardenImage: "assets/caricature/lemuria-garden.png?v=2",
     gardenSrcset: "assets/caricature/lemuria-garden-800.webp?v=2 800w, assets/caricature/lemuria-garden-1200.webp?v=2 1200w",
