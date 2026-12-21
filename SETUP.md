@@ -106,7 +106,7 @@ prefilled email instead. With neither set, the form runs in local preview mode.
 - **Invite codes validated server-side.** `Code.gs` checks the code against the `Guests` tab;
   invalid/missing codes are rejected while `REQUIRE_VALID_CODE` is `true` (site matches with
   `rsvp.requireCode: true` and shows a "use your personal link" notice to visitors without a code).
-- **Headcount capped** at each guest's `MaxGuests`.
+- **Headcount fixed** to each guest's `MaxGuests` from the Sheet — the field is locked on the site and client-submitted headcount is ignored server-side.
 - **One reply per code:** a guest editing their answer updates their existing `RSVPs` row, no duplicates.
 - **Formula-injection safe:** cell values starting with `= + - @` are prefixed before writing.
 - **No data on GET:** `doGet` returns only a static health string.

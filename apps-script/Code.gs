@@ -9,7 +9,8 @@
  *   (the secret in the personal link). It never lists guests or RSVP data.
  * - Invite codes are checked against the Guests sheet. By default a reply
  *   without a valid invite code is rejected (REQUIRE_VALID_CODE = true).
- * - Headcount is capped at the guest's MaxGuests value from the Guests sheet.
+ * - Headcount is fixed to the guest's MaxGuests value from the Guests sheet;
+ *   any client-submitted headcount is ignored for verified invite codes.
  * - One reply per invite code: a guest can edit their answer; it updates
  *   their existing row instead of creating duplicates.
  * - Script lock prevents race conditions on concurrent submissions.
@@ -82,10 +83,14 @@ function doPost(e) {
     var headcount = parseInt(p.headcount, 10) || 0;
     if (attending === "Declined") {
       headcount = 0;
+    } else if (verified) {
+      // Seat count is managed only in the Google Sheet MaxGuests column.
+      // Ignore any client-submitted headcount for a verified invite code.
+      headcount = guest.maxGuests;
     } else {
+      // Open mode only (REQUIRE_VALID_CODE=false): keep any claimed count in range.
       if (headcount < 1) headcount = 1;
-      var cap = verified ? guest.maxGuests : SETTINGS.MAX_HEADCOUNT;
-      if (headcount > cap) headcount = cap;
+      if (headcount > SETTINGS.MAX_HEADCOUNT) headcount = SETTINGS.MAX_HEADCOUNT;
     }
 
     // One reply per invite code: update the existing row when the guest edits.

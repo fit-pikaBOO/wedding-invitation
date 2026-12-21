@@ -26,8 +26,8 @@
   var successTitle = document.getElementById("successTitle");
   var successText = document.getElementById("successText");
   var editBtn = document.getElementById("editRsvp");
-  var minusBtn = document.getElementById("countMinus");
-  var plusBtn = document.getElementById("countPlus");
+  var headcountValue = document.getElementById("headcountValue");
+  var headcountUnit = document.getElementById("headcountUnit");
   var headcountHint = document.getElementById("headcountHint");
   var attendingInputs = form.querySelectorAll('input[name="attending"]');
   var gate = document.getElementById("rsvpGate");
@@ -35,8 +35,6 @@
 
   var maxGuests = parseInt(RSVP.defaultMaxGuests, 10) || 1;
   maxGuests = Math.min(10, Math.max(1, maxGuests));
-  headcountInput.setAttribute("max", String(maxGuests));
-  headcountInput.setAttribute("min", "1");
 
   var STORAGE_KEY = "wedding-rsvp:" + (invite.code || "guest");
 
@@ -69,22 +67,19 @@
     return checked ? checked.value : "";
   }
 
-  function currentCount() {
-    var n = parseInt(headcountInput.value, 10);
-    if (isNaN(n) || n < 1) n = 1;
-    if (n > maxGuests) n = maxGuests;
-    headcountInput.value = String(n);
-    return n;
-  }
-
-  function updateStepper() {
-    var n = currentCount();
-    if (minusBtn) minusBtn.disabled = n <= 1;
-    if (plusBtn) plusBtn.disabled = n >= maxGuests;
+  function renderLockedCount() {
+    /* MaxGuests comes only from the Google Sheet lookup; never editable on the page. */
+    if (headcountInput) {
+      headcountInput.value = String(maxGuests);
+      headcountInput.setAttribute("max", String(maxGuests));
+      headcountInput.setAttribute("min", "1");
+    }
+    if (headcountValue) headcountValue.textContent = String(maxGuests);
+    if (headcountUnit) headcountUnit.textContent = maxGuests === 1 ? "guest" : "guests";
     if (headcountHint) {
       headcountHint.textContent = maxGuests === 1
-        ? "This invitation is for 1 guest."
-        : "Reserved for up to " + maxGuests + " guests including you. Lower the number if fewer will attend.";
+        ? "This invitation is reserved for 1 guest. The guest count is fixed from your invitation."
+        : "This invitation is reserved for " + maxGuests + " guests. The guest count is fixed from your invitation.";
     }
   }
 
@@ -93,23 +88,12 @@
     var show = v === "yes";
     headcountField.hidden = !show;
     headcountField.style.display = show ? "" : "none";
-    if (show) updateStepper();
+    if (show) renderLockedCount();
   }
 
   attendingInputs.forEach(function (input) {
     input.addEventListener("change", syncHeadcount);
   });
-
-  function clampCount(delta) {
-    var n = currentCount() + delta;
-    n = Math.min(maxGuests, Math.max(1, n));
-    headcountInput.value = String(n);
-    updateStepper();
-  }
-  if (minusBtn) minusBtn.addEventListener("click", function () { clampCount(-1); });
-  if (plusBtn) plusBtn.addEventListener("click", function () { clampCount(1); });
-  headcountInput.addEventListener("input", updateStepper);
-  headcountInput.addEventListener("change", updateStepper);
 
   /* ---------- Error helper ---------- */
   function showError(msg) {
@@ -129,7 +113,7 @@
     return {
       name: (nameInput.value || "").trim(),
       attending: attending,
-      headcount: attending === "yes" ? String(Math.min(maxGuests, Math.max(1, parseInt(headcountInput.value, 10) || 1))) : "0",
+      headcount: attending === "yes" ? String(maxGuests) : "0",
       note: (noteInput.value || "").trim(),
       code: codeInput.value || "",
       inviteName: inviteNameInput.value || "",
@@ -178,9 +162,7 @@
           if (!nameInput.readOnly) nameInput.value = prev.name;
           var radio = form.querySelector('input[name="attending"][value="' + prev.attending + '"]');
           if (radio) radio.checked = true;
-          if (prev.headcount) headcountInput.value = prev.headcount;
           if (prev.note) noteInput.value = prev.note;
-          currentCount();
           syncHeadcount();
         }
       }
@@ -202,10 +184,7 @@
     nameInput.value = profile.name;
     nameInput.readOnly = true;
     inviteNameInput.value = profile.name;
-    headcountInput.setAttribute("max", String(maxGuests));
-    headcountInput.setAttribute("min", "1");
-    /* Fixed default from the Sheet's MaxGuests column; guests can lower it if fewer attend. */
-    headcountInput.value = String(maxGuests);
+    renderLockedCount();
     if (gate) gate.hidden = true;
     if (loadingEl) loadingEl.hidden = true;
     form.hidden = false;
@@ -218,6 +197,7 @@
     if (!invite.code) {
       /* Open mode only: requireCode=false */
       form.hidden = false;
+      renderLockedCount();
       syncHeadcount();
       restoreSavedReply();
       syncHeadcount();

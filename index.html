@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Great+Vibes&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/styles.css?v=29" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=30" />
 </head>
 <body class="is-closed">
 
@@ -262,12 +262,12 @@
           </fieldset>
 
           <div class="field" id="headcountField" hidden>
-            <label for="headcount">Number of guests (including you)</label>
-            <div class="stepper">
-              <button type="button" class="stepper-btn" id="countMinus" aria-label="Fewer guests">−</button>
-              <input type="number" id="headcount" name="headcount" min="1" max="2" value="1" inputmode="numeric" readonly aria-describedby="headcountHint" />
-              <button type="button" class="stepper-btn" id="countPlus" aria-label="More guests">+</button>
+            <label for="headcount">Guests reserved for you (including you)</label>
+            <div class="locked-count" aria-live="polite">
+              <span class="locked-count-num" id="headcountValue">1</span>
+              <span class="locked-count-text" id="headcountUnit">guest</span>
             </div>
+            <input type="hidden" id="headcount" name="headcount" value="1" />
             <p class="field-hint" id="headcountHint"></p>
           </div>
 
@@ -312,6 +312,6 @@
 
   <script src="assets/js/config.js?v=40"></script>
   <script src="assets/js/app.js?v=30"></script>
-  <script src="assets/js/rsvp.js?v=14"></script>
+  <script src="assets/js/rsvp.js?v=15"></script>
 </body>
 </html>

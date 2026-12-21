@@ -1258,6 +1258,33 @@ body.is-open .letter {
   outline-offset: 2px;
 }
 
+.locked-count {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.62rem 1.45rem;
+  border: 1px solid var(--gold-soft);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.75);
+  color: var(--sage-deep);
+}
+.locked-count-num {
+  font-family: var(--serif);
+  font-size: 1.55rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--sage-deep);
+}
+.locked-count-text {
+  font-family: var(--sans);
+  font-size: 0.64rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
 .stepper {
   display: inline-grid;
   grid-template-columns: 44px 70px 44px;
@@ -1800,6 +1827,12 @@ body {
   box-shadow: 0 0 0 3px rgba(212, 175, 106, 0.12);
 }
 .choice input:checked + .choice-box .choice-mark { border-color: var(--gold-light); }
+.locked-count {
+  background: rgba(5, 24, 19, 0.5);
+  border-color: rgba(212, 175, 106, 0.32);
+}
+.locked-count-num { color: var(--cream); }
+.locked-count-text { color: var(--cream-soft); }
 .stepper {
   background: rgba(5, 24, 19, 0.5);
   border-color: rgba(212, 175, 106, 0.32);
