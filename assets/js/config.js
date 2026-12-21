@@ -39,7 +39,7 @@ window.WEDDING_CONFIG = {
     ["Alec Dy-Liacco", "Myn Dy-Liacco"],
     ["Alma Alvarez", "Aries Alvarez"],
     ["Lorna Concio", "Eduardo Elca", "Filipinas Bonagua"],
-    ["Belen De Torres", "Willy De Torres"]
+    ["Belinda de Torres", "Wilfredo de Torres"]
   ],
 
   /* Falling decorative florals */
