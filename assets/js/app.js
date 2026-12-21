@@ -254,15 +254,15 @@
     var ctx = canvas.getContext("2d");
     var particles = [];
     var petalColors = ["#ecd3a0", "#d4af6a", "#f4ead8", "#c7b37e", "#a9bfa4", "#8b9a62", "#f0c9b8"];
-    var petalShapes = ["dogCream", "dogApricot", "petal", "petal", "leaf", "confetti", "heart", "sparkle", "petal", "leaf", "confetti", "heart"];
+    var petalShapes = ["dogPippa", "dogZoey", "petal", "petal", "leaf", "confetti", "heart", "sparkle", "petal", "leaf", "confetti", "heart"];
     var width = 0;
     var height = 0;
     var rafId = null;
 
     /* Cute Pippa & Zoey caricature sprites for the falling animation */
     var dogSources = (CFG.pets && CFG.pets.caricatures) || {
-      cream: "assets/caricature/dog-cream.svg",
-      apricot: "assets/caricature/dog-apricot.svg"
+      pippa: "assets/caricature/pippa.svg",
+      zoey: "assets/caricature/zoey.svg"
     };
     var dogSprites = {};
     Object.keys(dogSources).forEach(function (key) {
@@ -285,7 +285,7 @@
 
     function makeParticle(randomY) {
       var shape = petalShapes[Math.floor(Math.random() * petalShapes.length)];
-      var isDog = shape === "dogCream" || shape === "dogApricot";
+      var isDog = shape === "dogPippa" || shape === "dogZoey";
       var base = isDog ? 13 + Math.random() * 7
         : shape === "confetti" ? 4.5 + Math.random() * 4.5
         : shape === "sparkle" ? 3.5 + Math.random() * 3.5
@@ -321,8 +321,8 @@
       ctx.translate(p.x, p.y);
       ctx.rotate(p.rot);
       ctx.globalAlpha = p.alpha;
-      if (p.shape === "dogCream" || p.shape === "dogApricot") {
-        var sprite = dogSprites[p.shape === "dogCream" ? "cream" : "apricot"];
+      if (p.shape === "dogPippa" || p.shape === "dogZoey") {
+        var sprite = dogSprites[p.shape === "dogPippa" ? "pippa" : "zoey"];
         if (sprite) {
           var d = s * 2.25;
           ctx.drawImage(sprite, -d / 2, -d / 2, d, d);

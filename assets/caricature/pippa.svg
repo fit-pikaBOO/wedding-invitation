@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="Cute caricature of Pippa, the cream terrier with big pointy ears">
+  <defs>
+    <radialGradient id="pippaHead" cx="46%" cy="32%" r="72%">
+      <stop offset="0%" stop-color="#FFFDF7"/>
+      <stop offset="62%" stop-color="#F8EEDB"/>
+      <stop offset="100%" stop-color="#E8D4B3"/>
+    </radialGradient>
+    <linearGradient id="pippaEar" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FCF3E2"/>
+      <stop offset="100%" stop-color="#E4C8A0"/>
+    </linearGradient>
+    <linearGradient id="pippaInnerEar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F4D4C0"/>
+      <stop offset="100%" stop-color="#E7B69D"/>
+    </linearGradient>
+    <linearGradient id="pippaRuffle" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFF9ED"/>
+      <stop offset="100%" stop-color="#F4E1C1"/>
+    </linearGradient>
+  </defs>
+
+  <!-- big upright terrier ears -->
+  <path d="M80 86 C58 62 40 34 46 16 C50 5 67 6 77 17 C95 34 108 60 115 86 Z" fill="url(#pippaEar)" stroke="#C9A87E" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M160 86 C182 62 200 34 194 16 C190 5 173 6 163 17 C145 34 132 60 125 86 Z" fill="url(#pippaEar)" stroke="#C9A87E" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M78 77 C64 57 52 36 56 25 C59 18 68 19 74 28 C86 43 96 62 102 80 Z" fill="url(#pippaInnerEar)" opacity=".9"/>
+  <path d="M162 77 C176 57 188 36 184 25 C181 18 172 19 166 28 C154 43 144 62 138 80 Z" fill="url(#pippaInnerEar)" opacity=".9"/>
+  <path d="M64 34 C64 48 72 62 82 72 M176 34 C176 48 168 62 158 72" fill="none" stroke="#F8E3D4" stroke-width="2" opacity=".65" stroke-linecap="round"/>
+
+  <!-- fluffy cream head -->
+  <g fill="url(#pippaHead)">
+    <ellipse cx="120" cy="122" rx="60" ry="57"/>
+    <circle cx="84" cy="74" r="20"/>
+    <circle cx="120" cy="64" r="25"/>
+    <circle cx="156" cy="74" r="20"/>
+    <circle cx="67" cy="116" r="19"/>
+    <circle cx="173" cy="116" r="19"/>
+    <circle cx="77" cy="156" r="20"/>
+    <circle cx="163" cy="156" r="20"/>
+    <circle cx="98" cy="178" r="18"/>
+    <circle cx="142" cy="178" r="18"/>
+  </g>
+  <!-- warm cream patches around ears/temples -->
+  <ellipse cx="86" cy="100" rx="22" ry="26" fill="#E7CBA5" opacity=".6"/>
+  <ellipse cx="154" cy="100" rx="22" ry="26" fill="#E7CBA5" opacity=".6"/>
+  <ellipse cx="120" cy="166" rx="48" ry="28" fill="#EFDCBE" opacity=".45"/>
+
+  <!-- forehead tufts -->
+  <path d="M104 60 C108 46 116 40 122 36 C117 46 117 54 121 62 M120 62 C126 46 136 42 146 44 C138 52 134 60 132 68" fill="none" stroke="#FFF9ED" stroke-width="6" stroke-linecap="round" opacity=".95"/>
+
+  <!-- eyes: bright & round -->
+  <ellipse cx="94" cy="117" rx="11.5" ry="12.5" fill="#FFFFFF" opacity=".7"/>
+  <ellipse cx="146" cy="117" rx="11.5" ry="12.5" fill="#FFFFFF" opacity=".7"/>
+  <ellipse cx="94" cy="117" rx="10" ry="11.5" fill="#2B2119"/>
+  <ellipse cx="146" cy="117" rx="10" ry="11.5" fill="#2B2119"/>
+  <circle cx="90.5" cy="112.5" r="3.8" fill="#FFFFFF"/>
+  <circle cx="142.5" cy="112.5" r="3.8" fill="#FFFFFF"/>
+  <circle cx="97.5" cy="121.5" r="1.8" fill="#FFFFFF" opacity=".85"/>
+  <circle cx="149.5" cy="121.5" r="1.8" fill="#FFFFFF" opacity=".85"/>
+  <path d="M82 96 C87 91 94 90 99 93 M141 93 C146 90 153 91 158 96" fill="none" stroke="#C2A076" stroke-width="2.5" stroke-linecap="round" opacity=".8"/>
+
+  <!-- white terrier muzzle & scruffy beard -->
+  <ellipse cx="101" cy="158" rx="22" ry="19" fill="#FFFDF7"/>
+  <ellipse cx="139" cy="158" rx="22" ry="19" fill="#FFFDF7"/>
+  <path d="M86 154 C82 164 86 174 94 180 M154 154 C158 164 154 174 146 180 M98 178 C98 188 104 194 112 196 M142 178 C142 188 136 194 128 196" fill="none" stroke="#E7D1B0" stroke-width="2.2" stroke-linecap="round" opacity=".85"/>
+  <path d="M80 142 C73 150 72 160 77 168 M160 142 C167 150 168 160 163 168 M104 104 C100 108 98 114 98 120 M136 104 C140 108 142 114 142 120" fill="none" stroke="#D9BF9A" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+
+  <!-- blush -->
+  <ellipse cx="70" cy="142" rx="10" ry="6" fill="#F0B3A8" opacity=".35"/>
+  <ellipse cx="170" cy="142" rx="10" ry="6" fill="#F0B3A8" opacity=".35"/>
+
+  <!-- open happy smile + tongue -->
+  <path d="M102 156 C110 150 130 150 138 156 C139 174 132 186 120 187 C108 186 101 174 102 156 Z" fill="#6B3330"/>
+  <path d="M111 166 C111 161 129 161 129 166 C132 183 127 193 120 193 C113 193 108 183 111 166 Z" fill="#F09B98" stroke="#C26F6D" stroke-width="1.6"/>
+  <path d="M120 165 L120 180" stroke="#C26F6D" stroke-width="1.4" stroke-linecap="round" opacity=".8"/>
+  <path d="M105 157 C108 154 113 153 118 153 M135 157 C132 154 127 153 122 153" fill="none" stroke="#FFFDF7" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- nose -->
+  <path d="M108 137 C110 132 130 132 132 137 C133 143 126 149 120 150 C114 149 107 143 108 137 Z" fill="#1F1A16"/>
+  <ellipse cx="115" cy="136" rx="3.2" ry="1.7" fill="#7E6C5C" opacity=".85"/>
+  <path d="M120 150 L120 156" stroke="#3A2B22" stroke-width="2.2" stroke-linecap="round"/>
+
+  <!-- red & cream ruffle collar -->
+  <g>
+    <path d="M58 184 C82 206 158 206 182 184 C188 192 188 202 180 210 C154 230 86 230 60 210 C52 202 52 192 58 184 Z" fill="url(#pippaRuffle)" stroke="#D8B98F" stroke-width="2"/>
+    <g stroke="#D45D57" stroke-width="7" stroke-linecap="round" opacity=".9">
+      <path d="M68 197 L74 212"/><path d="M86 201 L92 218"/><path d="M106 205 L109 222"/><path d="M120 206 L120 224"/><path d="M134 205 L131 222"/><path d="M154 201 L148 218"/><path d="M172 197 L166 212"/>
+    </g>
+    <g fill="#FFFDF8" opacity=".95">
+      <circle cx="64" cy="204" r="3"/><circle cx="78" cy="212" r="3"/><circle cx="96" cy="220" r="3"/><circle cx="114" cy="224" r="3"/><circle cx="132" cy="224" r="3"/><circle cx="150" cy="220" r="3"/><circle cx="168" cy="212" r="3"/><circle cx="180" cy="204" r="3"/>
+    </g>
+  </g>
+</svg>

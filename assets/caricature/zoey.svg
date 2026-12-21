@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="Cute caricature of Zoey, the apricot shih tzu with long golden hair and a dark muzzle">
+  <defs>
+    <radialGradient id="zoeyHead" cx="46%" cy="32%" r="72%">
+      <stop offset="0%" stop-color="#F8DCA9"/>
+      <stop offset="62%" stop-color="#E6B675"/>
+      <stop offset="100%" stop-color="#C99152"/>
+    </radialGradient>
+    <linearGradient id="zoeyEar" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E4B06A"/>
+      <stop offset="68%" stop-color="#C68F50"/>
+      <stop offset="100%" stop-color="#96704A"/>
+    </linearGradient>
+    <linearGradient id="zoeyRuffle" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFF9ED"/>
+      <stop offset="100%" stop-color="#F2DEC0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- long silky floppy ears with darker ends -->
+  <path d="M88 68 C56 74 32 104 28 144 C25 174 42 194 64 191 C83 189 94 162 96 134 C98 108 102 88 112 74 Z" fill="url(#zoeyEar)" stroke="#8E6744" stroke-width="2.5"/>
+  <path d="M152 68 C184 74 208 104 212 144 C215 174 198 194 176 191 C157 189 146 162 144 134 C142 108 138 88 128 74 Z" fill="url(#zoeyEar)" stroke="#8E6744" stroke-width="2.5"/>
+  <path d="M47 144 C44 164 50 180 64 183 C76 184 83 170 85 152 C87 140 89 128 92 120 C80 138 64 149 47 144 Z" fill="#8B6949" opacity=".68"/>
+  <path d="M193 144 C196 164 190 180 176 183 C164 184 157 170 155 152 C153 140 151 128 148 120 C160 138 176 149 193 144 Z" fill="#8B6949" opacity=".68"/>
+  <!-- silky hair streaks on ears -->
+  <path d="M64 92 C54 112 48 140 52 166 M74 88 C66 110 62 136 64 158 M176 92 C186 112 192 140 188 166 M166 88 C174 110 178 136 176 158" fill="none" stroke="#C59B65" stroke-width="2" opacity=".65" stroke-linecap="round"/>
+
+  <!-- fluffy apricot head -->
+  <g fill="url(#zoeyHead)">
+    <ellipse cx="120" cy="122" rx="68" ry="70"/>
+    <circle cx="88" cy="68" r="22"/>
+    <circle cx="120" cy="54" r="26"/>
+    <circle cx="152" cy="68" r="22"/>
+    <circle cx="64" cy="104" r="20"/>
+    <circle cx="176" cy="104" r="20"/>
+    <circle cx="76" cy="162" r="21"/>
+    <circle cx="164" cy="162" r="21"/>
+    <circle cx="98" cy="182" r="20"/>
+    <circle cx="142" cy="182" r="20"/>
+  </g>
+  <ellipse cx="120" cy="166" rx="55" ry="34" fill="#B88349" opacity=".28"/>
+
+  <!-- shih tzu topknot fluff -->
+  <path d="M96 55 C104 36 122 26 136 30 C128 40 124 50 124 62 M112 58 C122 42 140 40 150 44 C140 52 136 62 136 72 M104 62 C108 52 114 48 120 46" fill="none" stroke="#F2CD94" stroke-width="8" stroke-linecap="round"/>
+  <path d="M100 58 C108 44 118 36 128 34" fill="none" stroke="#D9A260" stroke-width="3" stroke-linecap="round" opacity=".65"/>
+
+  <!-- dark shih tzu mask & muzzle -->
+  <ellipse cx="120" cy="132" rx="45" ry="40" fill="#8C735C" opacity=".92"/>
+  <ellipse cx="94" cy="116" rx="21" ry="23" fill="#7E6957" opacity=".9"/>
+  <ellipse cx="146" cy="116" rx="21" ry="23" fill="#7E6957" opacity=".9"/>
+  <ellipse cx="120" cy="152" rx="34" ry="27" fill="#A68A6D"/>
+  <ellipse cx="120" cy="156" rx="26" ry="18" fill="#CBB192" opacity=".62"/>
+
+  <!-- golden brow tufts -->
+  <path d="M82 94 C88 86 98 84 106 88 M138 88 C146 84 156 86 162 94" fill="none" stroke="#E3AF6A" stroke-width="5" stroke-linecap="round"/>
+  <path d="M118 92 C124 82 136 82 142 92" fill="none" stroke="#F0CB91" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- long golden moustache & beard wisps -->
+  <path d="M84 148 C74 158 72 170 78 180 M156 148 C166 158 168 170 162 180 M96 170 C94 180 98 188 106 192 M144 170 C146 180 142 188 134 192" fill="none" stroke="#D8A767" stroke-width="3" stroke-linecap="round" opacity=".85"/>
+  <path d="M78 162 C74 172 78 182 86 188 M162 162 C166 172 162 182 154 188" fill="none" stroke="#B98954" stroke-width="2.2" stroke-linecap="round" opacity=".7"/>
+
+  <!-- eyes -->
+  <ellipse cx="94" cy="116" rx="12" ry="13.5" fill="#241B15"/>
+  <ellipse cx="146" cy="116" rx="12" ry="13.5" fill="#241B15"/>
+  <circle cx="90" cy="111" r="4.2" fill="#FFFFFF"/>
+  <circle cx="142" cy="111" r="4.2" fill="#FFFFFF"/>
+  <circle cx="98" cy="121" r="2" fill="#FFFFFF" opacity=".8"/>
+  <circle cx="150" cy="121" r="2" fill="#FFFFFF" opacity=".8"/>
+
+  <!-- cheeks -->
+  <ellipse cx="74" cy="140" rx="10" ry="6.5" fill="#E9A096" opacity=".35"/>
+  <ellipse cx="166" cy="140" rx="10" ry="6.5" fill="#E9A096" opacity=".35"/>
+
+  <!-- nose + mouth + little tongue -->
+  <path d="M111 135 C113 131 127 131 129 135 C130 140 124 145 120 146 C116 145 110 140 111 135 Z" fill="#1F1814"/>
+  <ellipse cx="117" cy="135" rx="2.8" ry="1.6" fill="#6A5A4D" opacity=".8"/>
+  <path d="M120 146 L120 153 M120 153 C115 161 105 160 101 153 M120 153 C125 161 135 160 139 153" fill="none" stroke="#2E2119" stroke-width="3" stroke-linecap="round"/>
+  <path d="M113 161 C114 170 126 170 127 161 C123 159 117 159 113 161 Z" fill="#EC9794" stroke="#BD6D6A" stroke-width="1.5"/>
+  <path d="M120 162 L120 167" stroke="#BD6D6A" stroke-width="1.3" stroke-linecap="round"/>
+
+  <!-- red & cream striped collar ruffle -->
+  <g>
+    <path d="M58 184 C82 206 158 206 182 184 C188 192 188 202 180 210 C154 230 86 230 60 210 C52 202 52 192 58 184 Z" fill="url(#zoeyRuffle)" stroke="#D8B98F" stroke-width="2"/>
+    <g stroke="#D45D57" stroke-width="7" stroke-linecap="round" opacity=".9">
+      <path d="M68 197 L74 212"/><path d="M86 201 L92 218"/><path d="M106 205 L109 222"/><path d="M120 206 L120 224"/><path d="M134 205 L131 222"/><path d="M154 201 L148 218"/><path d="M172 197 L166 212"/>
+    </g>
+    <g fill="#FFFDF8" opacity=".95">
+      <circle cx="64" cy="204" r="3"/><circle cx="78" cy="212" r="3"/><circle cx="96" cy="220" r="3"/><circle cx="114" cy="224" r="3"/><circle cx="132" cy="224" r="3"/><circle cx="150" cy="220" r="3"/><circle cx="168" cy="212" r="3"/><circle cx="180" cy="204" r="3"/>
+    </g>
+  </g>
+</svg>

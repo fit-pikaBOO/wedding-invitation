@@ -17,12 +17,12 @@ window.WEDDING_CONFIG = {
   /* Wedding hashtag shown in the footer */
   hashtag: "#AbadAboutYou",
 
-  /* The couple's dogs — cute caricatures used in the falling animation */
+  /* The couple's dogs — Pippa the terrier & Zoey the shih tzu (cute caricatures used in the falling animation) */
   pets: {
     names: "Pippa & Zoey",
     caricatures: {
-      cream: "assets/caricature/dog-cream.svg",
-      apricot: "assets/caricature/dog-apricot.svg"
+      pippa: "assets/caricature/pippa.svg",
+      zoey: "assets/caricature/zoey.svg"
     }
   },
 
@@ -46,8 +46,8 @@ window.WEDDING_CONFIG = {
     city: "Quezon City 1112",
     mapUrl: "https://www.google.com/maps/search/?api=1&query=Lemuria+Fine+Dining+5+Julieta+Circle+Horseshoe+Village+Quezon+City",
     /* Cute storybook caricature shown under the Details cards */
-    image: "assets/caricature/lemuria.png",
-    imageSrcset: "assets/caricature/lemuria-800.webp 800w, assets/caricature/lemuria-1200.webp 1200w",
+    image: "assets/caricature/lemuria.png?v=2",
+    imageSrcset: "assets/caricature/lemuria-800.webp?v=2 800w, assets/caricature/lemuria-1200.webp?v=2 1200w",
     imageWidth: 1200,
     imageHeight: 800,
     imageEyebrow: "Find us at Fleur De Lis · Lemuria",
@@ -63,19 +63,19 @@ window.WEDDING_CONFIG = {
        Put images in assets/dress-code/. */
     guide: [
       {
-        image: "assets/dress-code/ladies.png?v=2",
-        srcset: "assets/dress-code/ladies-400.webp?v=2 400w, assets/dress-code/ladies-800.webp?v=2 800w",
+        image: "assets/dress-code/ladies.png?v=3",
+        srcset: "assets/dress-code/ladies-400.webp?v=3 400w, assets/dress-code/ladies-800.webp?v=3 800w",
         width: 800,
         height: 1000,
-        alt: "Watercolor dress code illustration for the ladies showing three mannequins: an olive green wrap midi dress with champagne heels, a champagne satin slip dress with gold clutch, and a black wide-leg jumpsuit with gold earrings.",
+        alt: "Watercolor fashion illustration for the ladies showing three painted figures: one in an olive green wrap midi dress with champagne heels, one in a champagne satin slip dress with gold clutch, and one in a black wide-leg jumpsuit with gold accessories.",
         caption: "Olive green, champagne, or black — midi dresses, jumpsuits, heels & gold accents."
       },
       {
-        image: "assets/dress-code/gents.png?v=2",
-        srcset: "assets/dress-code/gents-400.webp?v=2 400w, assets/dress-code/gents-800.webp?v=2 800w",
+        image: "assets/dress-code/gents.png?v=3",
+        srcset: "assets/dress-code/gents-400.webp?v=3 400w, assets/dress-code/gents-800.webp?v=3 800w",
         width: 800,
         height: 1000,
-        alt: "Watercolor dress code illustration for the gentlemen showing three mannequins: an olive green linen suit with champagne tie, a champagne embroidered barong tagalog with black slacks, and a black suit with olive tie and champagne pocket square.",
+        alt: "Watercolor fashion illustration for the gentlemen showing three painted figures: one in an olive green linen suit with champagne tie, one in a champagne embroidered barong tagalog with black slacks, and one in a black suit with olive tie and champagne pocket square.",
         caption: "Olive linen suits, an embroidered barong, or a black suit lifted with olive & champagne."
       }
     ]
