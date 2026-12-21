@@ -2452,3 +2452,41 @@ body {
     gap: 1rem;
   }
 }
+
+/* Details mobile timeline flow */
+@media (max-width: 760px) {
+  .event-divider {
+    margin: 1rem 0 1.05rem;
+  }
+  .event-divider svg {
+    width: 62px;
+    height: 50px;
+  }
+  .event-actions .event-arrow {
+    width: 60px;
+    height: 44px;
+  }
+  .event-script-sub {
+    font-size: 2.35rem;
+  }
+  .event-times {
+    font-size: 0.63rem;
+    letter-spacing: 0.15em;
+  }
+  .event-times strong {
+    font-size: 1.05rem;
+  }
+  .event-venue {
+    font-size: 1.12rem;
+  }
+  .event-row + .event-row {
+    margin-top: 0.2rem;
+  }
+}
+
+/* Equal two-column artwork widths on desktop Details rows */
+@media (min-width: 761px) {
+  .event-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

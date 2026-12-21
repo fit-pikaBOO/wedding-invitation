@@ -143,6 +143,7 @@
     if (height) img.setAttribute("height", height);
   }
   var v = CFG.venue || {};
+  setWatercolorArt(document.getElementById("gateArt"), v.gateImage, v.gateSrcset, v.gateAlt, v.gateWidth, v.gateHeight);
   setWatercolorArt(document.getElementById("gardenArt"), v.gardenImage, v.gardenSrcset, v.gardenAlt, v.gardenWidth, v.gardenHeight);
   setWatercolorArt(document.getElementById("venueArt"), v.image, v.imageSrcset, v.imageAlt, v.imageWidth, v.imageHeight);
 
