@@ -117,7 +117,7 @@ window.WEDDING_CONFIG = {
 
   /* A short personal note on the letter */
   message:
-    "We are gathering a small circle of the people we love most for an intimate evening of good food, laughter and promises. It would mean the world to us to have you there. (Our furry VIPs Pippa & Zoey are supervising quality control. And yes — gifts are appreciated, but between us, cash is our love language. Kidding... mostly. 😉)",
+    "We are gathering a small circle of the people we love most for an intimate evening of good food, laughter and promises. It would mean the world to us to have you there. (Our furry VIPs Pippa & Zoey are supervising quality control. And yes — gifts are appreciated.)",
 
   /* RSVP deadline + edit hint shown on the RSVP card */
   rsvpDeadline: "Kindly respond by January 5, 2027",
