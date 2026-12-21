@@ -5,11 +5,11 @@ Everything editable is in `assets/js/config.js`.
 
 ## Current event details
 
-- **Couple names:** TBD
+- **Couple names:** Kenneth & Krea (Ferdinand Kenneth Abad & Janina Krea Pamatmat), monogram **K & K**
 - **Date:** Sunday, January 10, 2027 · **5:00 PM**
 - **Venue:** Lemuria Fine Dining, #5 Julieta Circle, Horseshoe Village, Quezon City 1112
 - **Dress code:** Semi-formal · smart casual; colours **olive green, champagne, black**
-  (see the site's Dress Code & Palette section)
+  (outfit guide images in `assets/dress-code/`, shown in the Dress Code & Palette section)
 - **Design:** Option 1 "The Letter" merged with Option 3 "Emerald Cinema" emerald & champagne-gold scheme.
 - **Gifts:** playful cash-gift note + GCash/bank QR placeholder on the main site
 - **Venue house rules:** no shorts, slippers, tank tops, baseball caps or crew-neck T-shirts
@@ -18,13 +18,14 @@ Everything editable is in `assets/js/config.js`.
 
 Open `assets/js/config.js` and update:
 
-- `couple.a`, `couple.b`, `couple.monogram` (currently TBD)
+- `couple.a`, `couple.b`, `couple.monogram` (currently Kenneth / Krea / K & K), `couple.fullNames`
 - `photos` — drop 4–8 images into `assets/photos/` and list them (JPG/PNG/WebP work)
-- `rsvpDeadline` (currently TBD)
+- `rsvpDeadline` (currently "Kindly respond by January 5, 2027"), `rsvpEditNote`
+- `dressCode.guide` — outfit guide images in `assets/dress-code/` (regenerate from `tools/dress-code-build/` if needed)
 - `gifts` — replace `qrImage` with the real GCash/bank QR image (`assets/gifts/qr.png`) and fill `accounts` (GCash number/name, bank details); remove `qrNote` once real
 - optional: `message` wording, `venue.mapUrl`
 
-Placeholder photos are SVGs in `assets/photos/` clearly marked "add your photo".
+Real couple photos live in `assets/photos/`. Guest names/codes never go in this repo.
 
 ## 2. RSVP — private Google Sheet (secure setup, ~2 min)
 

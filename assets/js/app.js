@@ -87,6 +87,22 @@
     });
   }
 
+  /* ---------- Dress code outfit guide ---------- */
+  var attireGuide = document.getElementById("attireGuide");
+  if (attireGuide) {
+    var guide = CFG.dressCode && Array.isArray(CFG.dressCode.guide) ? CFG.dressCode.guide : [];
+    guide.forEach(function (item, index) {
+      var fig = document.createElement("figure");
+      fig.className = "attire-card reveal";
+      fig.style.setProperty("--delay", (index * 0.1) + "s");
+      fig.innerHTML =
+        '<img src="' + escapeHtml(item.image) + '" alt="' + escapeHtml(item.alt || "Dress code outfit guide") + '" loading="lazy" />' +
+        '<figcaption class="attire-caption">' + escapeHtml(item.caption || "") + "</figcaption>";
+      attireGuide.appendChild(fig);
+    });
+    if (!guide.length) attireGuide.hidden = true;
+  }
+
   /* ---------- Gifts ---------- */
   var gifts = CFG.gifts || {};
   var giftQr = document.getElementById("giftQrImg");

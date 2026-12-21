@@ -39,15 +39,30 @@ window.WEDDING_CONFIG = {
   dressCode: {
     line: "Dress Code",
     value: "Semi-formal · Smart casual",
-    note: "Our colour is olive green — see the palette below."
+    note: "Our colour is olive green — see the palette below.",
+    /* Outfit guide images shown in the Dress Code & Palette section.
+       Put images in assets/dress-code/. */
+    guide: [
+      {
+        image: "assets/dress-code/ladies.png",
+        alt: "Dress code for the ladies: an olive green wrap midi dress with champagne heels, a champagne satin slip dress with gold clutch, and a black wide-leg jumpsuit with gold earrings.",
+        caption: "Olive green, champagne, or black — midi dresses, jumpsuits, heels & gold accents."
+      },
+      {
+        image: "assets/dress-code/gents.png",
+        alt: "Dress code for the gentlemen: an olive green linen suit with champagne tie, a champagne embroidered barong tagalog with black slacks, and a black suit with olive tie and champagne pocket square.",
+        caption: "Olive linen suits, an embroidered barong, or a black suit lifted with olive & champagne."
+      }
+    ]
   },
 
   /* A short personal note on the letter */
   message:
     "We are gathering a small circle of the people we love most for an intimate evening of good food, laughter and promises. It would mean the world to us to have you there. (Our furry VIPs Pippa & Zoey are supervising quality control. And yes — gifts are appreciated, but between us, cash is our love language. Kidding... mostly. 😉)",
 
-  /* RSVP deadline text shown on the RSVP card */
-  rsvpDeadline: "Kindly respond by [RSVP deadline TBD]",
+  /* RSVP deadline + edit hint shown on the RSVP card */
+  rsvpDeadline: "Kindly respond by January 5, 2027",
+  rsvpEditNote: "Changed your mind? You can update your reply anytime before January 5, 2027 — just submit this form again.",
 
   /* Photos: 4–8 items. Put real images in assets/photos/ and list them here.
      Caption is shown on the polaroid. */
