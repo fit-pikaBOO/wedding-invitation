@@ -17,11 +17,10 @@ window.WEDDING_CONFIG = {
   /* Wedding hashtag shown in the footer */
   hashtag: "#NotAbadChoiceForKrea",
 
-  /* Background music — official YouTube audio, starts 5s before first verse (~0:31.8) */
+  /* Background music — local trimmed audio (starts 5s before first verse), no YouTube embed/ads */
   music: {
     enabled: true,
-    youtubeId: "rbaoKL1Ei0c",
-    startAt: 26.8,
+    audioSrc: "assets/audio/this-will-be-everlasting-love.m4a",
     volume: 38
   },
 

@@ -1,27 +1,42 @@
 /* ------------------------------------------------------------------
-   Background music — official YouTube audio starts at the verse
-   (5 seconds before first line ~0:31.8), loops, with mute toggle.
+   Background music — local trimmed audio file (no YouTube embed/ads).
+   The file already starts ~5s before the first verse, so playback
+   begins immediately when the invitation envelope is opened.
    ------------------------------------------------------------------ */
 (function () {
   "use strict";
 
   var CFG = window.WEDDING_CONFIG || {};
   var MUSIC = CFG.music || {};
-  if (!MUSIC.enabled || !MUSIC.youtubeId) return;
+  if (MUSIC.enabled === false) return;
 
+  var audio = document.getElementById("bgMusic");
   var toggle = document.getElementById("musicToggle");
-  var player = null;
-  var ready = false;
-  var started = false;
-  var wantPlay = false;
-  var failed = false;
-  var errorCode = null;
-  var startAt = Math.max(0, parseFloat(MUSIC.startAt) || 0);
-  var volume = Math.max(0, Math.min(100, parseInt(MUSIC.volume, 10) || 38));
+  if (!audio) return;
+
+  if (MUSIC.audioSrc && audio.getAttribute("src") !== MUSIC.audioSrc) {
+    audio.src = MUSIC.audioSrc;
+  }
+  audio.loop = true;
+
+  var rawVol = parseFloat(MUSIC.volume);
+  if (!(rawVol >= 0)) rawVol = 38;
+  var volume = rawVol > 1 ? rawVol / 100 : rawVol;
+  audio.volume = Math.max(0, Math.min(1, volume));
+
   var muted = false;
   try {
     muted = window.localStorage.getItem("wedding-music-muted") === "1";
   } catch (e) { /* ignore */ }
+
+  var failed = false;
+  var errorCode = null;
+
+  function saveMuted() {
+    try {
+      window.localStorage.setItem("wedding-music-muted", muted ? "1" : "0");
+    } catch (e) { /* ignore */ }
+  }
 
   function updateToggle() {
     if (!toggle) return;
@@ -37,86 +52,40 @@
     updateToggle();
   }
 
-  function startPlayback() {
-    wantPlay = true;
+  function markPlaying(on) {
+    if (toggle) toggle.classList.toggle("is-playing", !!on);
+  }
+
+  function playAudio() {
     if (muted || failed) return;
-    if (!ready || !player || typeof player.playVideo !== "function") return;
     try {
-      if (typeof player.unMute === "function") player.unMute();
-      player.setVolume(volume);
-      if (!started) {
-        player.seekTo(startAt, true);
+      var p = audio.play();
+      if (p && typeof p.then === "function") {
+        p.then(function () { markPlaying(true); })
+          .catch(function () { markPlaying(false); });
+      } else {
+        markPlaying(true);
       }
-      player.playVideo();
-      started = true;
-    } catch (e) { /* ignore */ }
-  }
-
-  function onReady() {
-    ready = true;
-    try { player.setVolume(volume); } catch (e) {}
-    try { player.seekTo(startAt, true); } catch (e) {}
-    if (wantPlay && !muted) startPlayback();
-  }
-
-  function onStateChange(ev) {
-    if (!ev || typeof YT === "undefined") return;
-    if (ev.data === YT.PlayerState.ENDED) {
-      try {
-        player.seekTo(startAt, true);
-        player.playVideo();
-      } catch (e) {}
-    }
-    if (toggle) {
-      toggle.classList.toggle("is-playing", ev.data === YT.PlayerState.PLAYING);
+    } catch (e) {
+      markPlaying(false);
     }
   }
 
-  function onError(ev) {
+  function onAudioError() {
     failed = true;
-    errorCode = ev && ev.data != null ? ev.data : "load";
+    errorCode = audio.error ? audio.error.code : "load";
+    markPlaying(false);
     if (toggle) toggle.hidden = true;
   }
 
-  window.onYouTubeIframeAPIReady = function () {
-    try {
-      player = new YT.Player("bgMusic", {
-        height: "1",
-        width: "1",
-        videoId: MUSIC.youtubeId,
-        playerVars: {
-          autoplay: 0,
-          controls: 0,
-          disablekb: 1,
-          fs: 0,
-          iv_load_policy: 3,
-          modestbranding: 1,
-          playsinline: 1,
-          rel: 0,
-          start: Math.floor(startAt),
-          origin: window.location.origin
-        },
-        events: {
-          onReady: onReady,
-          onStateChange: onStateChange,
-          onError: onError
-        }
-      });
-    } catch (e) {
-      onError();
-    }
-  };
-
-  var tag = document.createElement("script");
-  tag.src = "https://www.youtube.com/iframe_api";
-  tag.async = true;
-  tag.onerror = onError;
-  document.head.appendChild(tag);
-
   function onOpen() {
     showToggle();
-    startPlayback();
+    playAudio();
   }
+
+  audio.addEventListener("error", onAudioError);
+  audio.addEventListener("playing", function () { markPlaying(true); });
+  audio.addEventListener("pause", function () { markPlaying(false); });
 
   document.addEventListener("wedding:open", onOpen);
 
@@ -127,27 +96,29 @@
 
   if (toggle) {
     toggle.addEventListener("click", function () {
-      muted = !muted;
-      try {
-        window.localStorage.setItem("wedding-music-muted", muted ? "1" : "0");
-      } catch (e) { /* ignore */ }
-      updateToggle();
-      if (muted) {
-        if (ready && player && typeof player.pauseVideo === "function") {
-          try { player.pauseVideo(); } catch (e) {}
-        }
-        if (toggle) toggle.classList.remove("is-playing");
+      if (audio.paused) {
+        // Start or resume (also retries if the first play attempt was blocked).
+        muted = false;
+        saveMuted();
+        updateToggle();
+        playAudio();
       } else {
-        startPlayback();
+        // Pause and remember the muted preference.
+        muted = true;
+        saveMuted();
+        updateToggle();
+        try { audio.pause(); } catch (e) { /* ignore */ }
+        markPlaying(false);
       }
     });
   }
 
   window.WEDDING_MUSIC = {
     isMuted: function () { return muted; },
-    getError: function () { return errorCode; },
-    getState: function () {
-      return player && typeof player.getPlayerState === "function" ? player.getPlayerState() : null;
-    }
+    isPaused: function () { return audio.paused; },
+    getState: function () { return audio.paused ? "paused" : "playing"; },
+    getCurrentTime: function () { return audio.currentTime; },
+    getDuration: function () { return audio.duration || 0; },
+    getError: function () { return errorCode; }
   };
 })();

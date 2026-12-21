@@ -2613,7 +2613,7 @@ body {
 }
 
 
-/* Background music toggle + hidden YouTube player */
+/* Background music toggle + hidden audio element */
 .bg-music {
   position: fixed;
   left: 0;
