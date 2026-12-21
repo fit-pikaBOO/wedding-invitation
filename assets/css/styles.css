@@ -2223,3 +2223,33 @@ body {
     max-width: 420px;
   }
 }
+
+/* Event schedule lines in Details card */
+.event-schedule {
+  list-style: none;
+  margin: 0.55rem auto 0.75rem;
+  padding: 0.55rem 0;
+  max-width: 270px;
+  display: grid;
+  gap: 0.28rem;
+  border-top: 1px solid rgba(200, 169, 106, 0.4);
+  border-bottom: 1px solid rgba(200, 169, 106, 0.4);
+}
+.event-schedule li {
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  gap: 0.55rem;
+  font-family: var(--sans);
+  font-size: 0.66rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #8a6c52;
+}
+.event-schedule li span:last-child {
+  font-family: var(--serif);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: #3d3328;
+}

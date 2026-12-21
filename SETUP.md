@@ -6,7 +6,8 @@ Everything editable is in `assets/js/config.js`.
 ## Current event details
 
 - **Couple names:** Kenneth & Krea (Ferdinand Kenneth Abad & Janina Krea Pamatmat), monogram **K & K**
-- **Date:** Sunday, January 10, 2027 · **4:00 PM**
+- **Date:** Sunday, January 10, 2027
+- **Schedule:** Gates open **3:00 PM** · Ceremony **4:00 PM** · Reception **5:00 PM**
 - **Venue:** Lemuria Fine Dining, #5 Julieta Circle, Horseshoe Village, Quezon City 1112
 - **Dress code:** Semi-formal · smart casual; colours **olive green, champagne, black**
   (outfit guide images in `assets/dress-code/`, shown in the Dress Code & Palette section)

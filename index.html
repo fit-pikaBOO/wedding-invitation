@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Great+Vibes&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/styles.css?v=16" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=17" />
 </head>
 <body class="is-closed">
 
@@ -122,7 +122,12 @@
           </figure>
           <div class="event-info">
             <p class="event-script" data-bind="venue.cardScript"></p>
-            <p class="event-date"><span data-bind="date.displayShortDate"></span> · <span data-bind="date.displayShortTime"></span></p>
+            <p class="event-date" data-bind="date.displayShortDate"></p>
+            <ul class="event-schedule">
+              <li><span>Gates open</span><span data-bind="date.gateTime"></span></li>
+              <li><span>Ceremony</span><span data-bind="date.ceremonyTime"></span></li>
+              <li><span>Reception</span><span data-bind="date.receptionTime"></span></li>
+            </ul>
             <p class="event-venue" data-bind="venue.eventSpace"></p>
             <p class="event-address"><span data-bind="venue.address"></span><br /><span data-bind="venue.city"></span></p>
             <p class="event-attire">Attire: <span data-bind="dressCode.value"></span></p>
@@ -264,7 +269,7 @@
     </footer>
   </main>
 
-  <script src="assets/js/config.js?v=20"></script>
+  <script src="assets/js/config.js?v=21"></script>
   <script src="assets/js/app.js?v=21"></script>
   <script src="assets/js/rsvp.js?v=12"></script>
 </body>

@@ -37,9 +37,11 @@ window.WEDDING_CONFIG = {
     displayDate: "Sunday, the Tenth of January",
     displayYear: "Two Thousand Twenty-Seven",
     displayTime: "Four o'clock in the afternoon",
-    timeNote: "Event begins at 4:00 PM",
+    timeNote: "Gates open 3:00 PM · Ceremony 4:00 PM · Reception 5:00 PM",
     displayShortDate: "Sunday, January 10, 2027",
-    displayShortTime: "4:00 PM"
+    gateTime: "3:00 PM",
+    ceremonyTime: "4:00 PM",
+    receptionTime: "5:00 PM"
   },
 
   venue: {
