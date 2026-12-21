@@ -169,7 +169,7 @@ window.WEDDING_CONFIG = {
      (or a Formspree endpoint). Leave empty to use email fallback below.
      rsvpEmail: fallback address that receives RSVPs if no endpoint is set. */
   rsvp: {
-    endpoint: "https://script.google.com/macros/s/AKfycbzfojmRS3IwuT8td4GqEL9g3J17FAv053hyh1wMbDjAb5Ld924EFvw8K2Qu4eGrH7ok9g/exec",
+    endpoint: "https://script.google.com/macros/s/AKfycbx4TC6VjVVdzQ5vUO2zW_iKeUQw08cW7UV4znpSxXVfR1he-YUmGBxmo59GIc_0E2NDNw/exec",
     rsvpEmail: "",
     requireCode: true, // matches Code.gs REQUIRE_VALID_CODE: guests RSVP via their personal link
     defaultMaxGuests: 1, // open mode (requireCode=false) only; code invites get name + MaxGuests from the Sheet
