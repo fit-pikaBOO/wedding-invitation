@@ -350,7 +350,7 @@
       var isDog = shape === "dogPippa" || shape === "dogZoey";
       var isLily = shape === "lily";
       var base = isDog ? 13 + Math.random() * 7
-        : isLily ? 9 + Math.random() * 4.5
+        : isLily ? 10.5 + Math.random() * 5.5
         : shape === "confetti" ? 4.5 + Math.random() * 4.5
         : shape === "heart" ? 4 + Math.random() * 4
         : 5 + Math.random() * 6.5;
@@ -388,7 +388,7 @@
         var spriteKey = p.shape === "dogPippa" ? "pippa" : p.shape === "dogZoey" ? "zoey" : "lily";
         var sprite = sprites[spriteKey];
         if (sprite) {
-          var d = s * (p.shape === "lily" ? 2.35 : 2.25);
+          var d = s * (p.shape === "lily" ? 2.95 : 2.25);
           ctx.drawImage(sprite, -d / 2, -d / 2, d, d);
         }
         ctx.restore();

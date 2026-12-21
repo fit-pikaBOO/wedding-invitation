@@ -2229,11 +2229,12 @@ body {
 }
 @media (max-width: 760px) {
   .event-row {
-    grid-template-columns: 1fr;
-    gap: 1.3rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.7rem;
+    align-items: center;
   }
   .event-card {
-    padding: 1.6rem 1.25rem 1.8rem;
+    padding: 1.35rem 0.85rem 1.6rem;
   }
   .event-script {
     margin-top: 0.1rem;
@@ -2344,19 +2345,16 @@ body {
   height: 42px;
 }
 @media (max-width: 760px) {
-  .event-row .event-art,
-  .event-row-reverse .event-art {
-    order: 1;
-  }
-  .event-row .event-info,
-  .event-row-reverse .event-info {
-    order: 2;
-  }
+  /* Keep the alternating left/right image flow on mobile too */
+  .event-row .event-art { order: 1; }
+  .event-row .event-info { order: 2; }
+  .event-row-reverse .event-art { order: 2; }
+  .event-row-reverse .event-info { order: 1; }
   .event-intro {
-    margin-bottom: 1.25rem;
+    margin-bottom: 1.05rem;
   }
   .event-address-top {
-    font-size: 0.88rem;
+    font-size: 0.82rem;
   }
 }
 
@@ -2484,31 +2482,54 @@ body {
   }
 }
 
-/* Details mobile timeline flow */
+/* Details mobile alternating timeline flow */
 @media (max-width: 760px) {
   .event-divider {
-    margin: 1rem 0 1.05rem;
+    margin: 0.8rem 0 0.85rem;
   }
   .event-divider svg {
-    width: 62px;
-    height: 50px;
+    width: 46px;
+    height: 37px;
   }
   .event-actions .event-arrow {
-    width: 60px;
-    height: 44px;
+    width: 46px;
+    height: 34px;
+  }
+  .event-art img {
+    border-radius: 6px;
+    box-shadow: 0 10px 20px -15px rgba(70, 50, 20, 0.45);
   }
   .event-script-sub {
-    font-size: 2.35rem;
+    font-size: clamp(1.65rem, 7.2vw, 2.05rem);
+    line-height: 1.05;
+    margin-bottom: 0.2rem;
   }
   .event-times {
-    font-size: 0.63rem;
-    letter-spacing: 0.15em;
+    margin: 0.28rem auto 0.38rem;
+    font-size: 0.5rem;
+    letter-spacing: 0.12em;
+    gap: 0.1rem;
+  }
+  .event-times span {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.03rem;
   }
   .event-times strong {
-    font-size: 1.05rem;
+    font-size: 0.98rem;
+    line-height: 1.1;
   }
   .event-venue {
-    font-size: 1.12rem;
+    margin: 0.18rem 0 0.35rem;
+    font-size: 0.82rem;
+    line-height: 1.25;
+    letter-spacing: 0.07em;
+  }
+  .event-attire {
+    margin-top: 0.35rem;
+    font-size: 0.73rem;
+    line-height: 1.35;
   }
   .event-row + .event-row {
     margin-top: 0.2rem;

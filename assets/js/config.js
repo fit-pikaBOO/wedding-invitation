@@ -68,7 +68,7 @@ window.WEDDING_CONFIG = {
     name: "Lemuria Fine Dining",
     eventSpace: "Fleur De Lis at Lemuria",
     gardenName: "The Garden at Lemuria",
-    gateName: "The Lemuria Gate",
+    gateName: "Lemuria Fine Dining",
     cardScript: "the celebration",
     gateScript: "gates open",
     ceremonyScript: "ceremony",

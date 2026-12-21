@@ -387,24 +387,64 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 44px;
+    gap: 46px;
     text-align: left;
   }
-  .p4-qr {
-    width: 250px;
-    height: 250px;
-    padding: 10px;
+  .p4-gift-block {
+    width: 500px;
+    flex: none;
+    text-align: center;
+  }
+  .p4-gift-script {
+    margin: 0 0 10px;
+    font-family: 'Great Vibes', cursive;
+    font-size: 58px;
+    line-height: 1;
+    color: #b07f66;
+  }
+  .p4-gift-qrs {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+  }
+  .p4-gift-card {
+    width: 232px;
+    padding: 10px 10px 11px;
     background: #fffdf8;
     border: 1px solid rgba(185, 150, 96, .65);
-    border-radius: 14px;
-    flex: none;
+    border-radius: 12px;
     box-shadow: 0 12px 26px -16px rgba(60, 45, 20, .35);
   }
-  .p4-qr img { width: 100%; height: 100%; display: block; border-radius: 8px; }
+  .p4-gift-card img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+    display: block;
+    border-radius: 6px;
+    background: #fff;
+  }
+  .p4-gift-card span {
+    display: block;
+    margin-top: 6px;
+    font-family: 'Jost', sans-serif;
+    font-size: 22px;
+    font-weight: 500;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: #8a6c52;
+  }
+  .p4-gift-note {
+    margin: 12px 0 0;
+    font-size: 23px;
+    line-height: 1.35;
+    font-style: italic;
+    color: #75634d;
+  }
   .p4-rsvp-text .script { font-size: 70px; }
-  .p4-rsvp-line { margin: 2px 0 8px; font-size: 34px; color: #3d3328; }
-  .p4-url { margin: 0; font-family: 'Jost', sans-serif; font-size: 21px; letter-spacing: .08em; color: #8a6c52; }
-  .p4-hashtag { margin: 10px 0 0; font-family: 'Great Vibes', cursive; font-size: 52px; color: #b07f66; line-height: 1; }
+  .p4-rsvp-line { margin: 2px 0 8px; font-size: 36px; color: #3d3328; }
+  .p4-url { margin: 0; font-family: 'Jost', sans-serif; font-size: 22px; letter-spacing: .08em; color: #8a6c52; }
+  .p4-hashtag { margin: 10px 0 0; font-family: 'Great Vibes', cursive; font-size: 56px; color: #b07f66; line-height: 1; }
   .p4-dogs {
     margin-top: 26px;
     display: flex;
@@ -466,7 +506,7 @@
       <div class="tl-text">
         <h2 class="script tl-script">gates open</h2>
         <p class="tl-time">3:00 PM</p>
-        <p class="tl-place">The Lemuria Gate</p>
+        <p class="tl-place">Lemuria Fine Dining</p>
       </div>
     </div>
     <div class="tl-row rev">
@@ -550,7 +590,14 @@
   </div>
 
   <div class="p4-rsvp">
-    <div class="p4-qr"><img src="website-qr.png" alt="" /></div>
+    <div class="p4-gift-block">
+      <p class="p4-gift-script">A little gift note</p>
+      <div class="p4-gift-qrs">
+        <div class="p4-gift-card"><img src="../../assets/gifts/bpi-qr-code.jpg" alt="" /><span>BPI</span></div>
+        <div class="p4-gift-card"><img src="../../assets/gifts/gcash-qr-code.jpg" alt="" /><span>GCash</span></div>
+      </div>
+      <p class="p4-gift-note">Your presence is our favourite present — but if you insist, scan to send a gift.</p>
+    </div>
     <div class="p4-rsvp-text">
       <p class="script">We’re excited to celebrate with you</p>
       <p class="p4-rsvp-line">Kindly respond by <strong>January 5, 2027</strong></p>
