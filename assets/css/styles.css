@@ -281,13 +281,24 @@ textarea {
   backface-visibility: hidden;
 }
 
-.envelope-address {
+.envelope-content {
   position: absolute;
-  left: 50%;
-  top: 26%;
-  transform: translate(-50%, -50%);
-  width: 82%;
+  inset: 0;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.75rem, 2.4vw, 1.3rem);
+  padding: 10% 9% 9%;
+  pointer-events: none;
+}
+
+.envelope-address {
+  position: static;
+  width: 100%;
   z-index: 5;
+  pointer-events: none;
   transition: opacity 0.6s ease 0.15s;
 }
 
@@ -301,7 +312,7 @@ textarea {
   margin: 0;
   font-family: var(--script);
   font-weight: 400;
-  font-size: clamp(2.4rem, 7vw, 3.7rem);
+  font-size: clamp(2.1rem, 9vw, 3.7rem);
   line-height: 1.05;
   color: var(--sage-deep);
   text-shadow: 0 1px 0 rgba(255, 255, 255, 0.6);
@@ -326,23 +337,22 @@ textarea {
 
 /* Wax seal */
 .seal {
-  position: absolute;
-  left: 50%;
-  top: 58%;
-  transform: translate(-50%, -50%);
+  position: static;
+  flex: none;
   z-index: 7;
-  width: clamp(74px, 16vw, 96px);
-  height: clamp(74px, 16vw, 96px);
+  width: clamp(66px, 16vw, 96px);
+  height: clamp(66px, 16vw, 96px);
   padding: 0;
   border: 0;
   background: none;
   cursor: pointer;
+  pointer-events: auto;
   transition: transform 0.5s var(--ease-soft), opacity 0.4s ease;
   filter: drop-shadow(0 8px 12px rgba(90, 35, 28, 0.35));
 }
 
 .seal:hover {
-  transform: translate(-50%, -50%) scale(1.06);
+  transform: scale(1.06);
 }
 
 .seal:focus-visible {
@@ -437,7 +447,7 @@ body.is-opening .envelope-flap {
 }
 
 body.is-opening .seal {
-  transform: translate(-50%, -50%) scale(0.3) rotate(40deg);
+  transform: scale(0.3) rotate(40deg);
   opacity: 0;
   transition-delay: 0.05s;
 }
@@ -1517,14 +1527,6 @@ body.is-open .letter {
 }
 
 @media (max-width: 480px) {
-  .envelope-address {
-    top: 21%;
-  }
-
-  .seal {
-    top: 64%;
-  }
-
   .polaroid {
     padding: 9px 9px 38px;
   }
@@ -1931,9 +1933,7 @@ body {
   background: linear-gradient(180deg, #0b2a21 0%, #124234 55%, #0d3127 100%);
 }
 .envelope-back { background: linear-gradient(160deg, #0b2a21 0%, #061a15 100%); }
-/* Keep the seal centered with generous clearance from the address line */
-.envelope-address { top: 25%; }
-.seal { top: 61%; }
+/* Envelope content is vertically centered by .envelope-content flex layout */
 
 /* Seal monogram fit for K & K monograms */
 .seal-monogram {
@@ -1957,8 +1957,7 @@ body {
 }
 
 @media (max-width: 480px) {
-  .envelope-address { top: 20%; }
-  .seal { top: 66%; }
+  .envelope-content { padding: 9% 8% 8%; gap: 0.75rem; }
 }
 
 /* Dress code outfit guide */
