@@ -1853,9 +1853,14 @@ body {
   text-transform: uppercase;
   color: var(--cream-soft);
 }
+.hero-fullname-amp {
+  color: var(--gold-light);
+}
 @media (max-width: 640px) {
-  .hero-fullname-b {
-    flex-basis: 100%;
+  .hero-fullnames {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.05rem;
   }
 }
 @media (max-width: 480px) {
