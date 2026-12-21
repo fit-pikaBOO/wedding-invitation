@@ -17,6 +17,15 @@ window.WEDDING_CONFIG = {
   /* Wedding hashtag shown in the footer */
   hashtag: "#AbadAboutYou",
 
+  /* The couple's dogs — cute caricatures used in the falling animation */
+  pets: {
+    names: "Pippa & Zoey",
+    caricatures: {
+      cream: "assets/caricature/dog-cream.svg",
+      apricot: "assets/caricature/dog-apricot.svg"
+    }
+  },
+
   /* Shown on the envelope and at the top of the letter */
   invitationLine: "Together with their families",
   requestLine: "request the pleasure of your company",
@@ -35,7 +44,15 @@ window.WEDDING_CONFIG = {
     name: "Lemuria Fine Dining",
     address: "#5 Julieta Circle, Horseshoe Village",
     city: "Quezon City 1112",
-    mapUrl: "https://www.google.com/maps/search/?api=1&query=Lemuria+Fine+Dining+5+Julieta+Circle+Horseshoe+Village+Quezon+City"
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=Lemuria+Fine+Dining+5+Julieta+Circle+Horseshoe+Village+Quezon+City",
+    /* Cute storybook caricature shown under the Details cards */
+    image: "assets/caricature/lemuria.png",
+    imageSrcset: "assets/caricature/lemuria-800.webp 800w, assets/caricature/lemuria-1200.webp 1200w",
+    imageWidth: 1200,
+    imageHeight: 800,
+    imageEyebrow: "Find us at Lemuria",
+    imageCaption: "A little caricature of our Tuscan-style garden hideaway in Horseshoe Village — fountain, string lights and all.",
+    imageAlt: "Cute caricature illustration of Lemuria Fine Dining: a cream Tuscan-style villa with terracotta roofs, warm glowing windows, string lights, a garden fountain, a cafe table with champagne glasses, and the couple's two little dogs by the stone path."
   },
 
   dressCode: {

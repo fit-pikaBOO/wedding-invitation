@@ -136,6 +136,19 @@
     });
   }
 
+  /* ---------- Venue caricature ---------- */
+  var venueArt = document.getElementById("venueArt");
+  if (venueArt && CFG.venue && CFG.venue.image) {
+    venueArt.src = CFG.venue.image;
+    if (CFG.venue.imageSrcset) {
+      venueArt.setAttribute("srcset", CFG.venue.imageSrcset);
+      venueArt.setAttribute("sizes", "(max-width: 820px) calc(100vw - 2rem), 820px");
+    }
+    if (CFG.venue.imageAlt) venueArt.alt = CFG.venue.imageAlt;
+    if (CFG.venue.imageWidth) venueArt.setAttribute("width", CFG.venue.imageWidth);
+    if (CFG.venue.imageHeight) venueArt.setAttribute("height", CFG.venue.imageHeight);
+  }
+
   /* ---------- Map link ---------- */
   var mapLink = document.getElementById("mapLink");
   if (mapLink && CFG.venue && CFG.venue.mapUrl) {
@@ -241,10 +254,23 @@
     var ctx = canvas.getContext("2d");
     var particles = [];
     var petalColors = ["#ecd3a0", "#d4af6a", "#f4ead8", "#c7b37e", "#a9bfa4", "#8b9a62", "#f0c9b8"];
-    var petalShapes = ["petal", "petal", "leaf", "confetti", "heart", "sparkle"];
+    var petalShapes = ["dogCream", "dogApricot", "petal", "petal", "leaf", "confetti", "heart", "sparkle", "petal", "leaf", "confetti", "heart"];
     var width = 0;
     var height = 0;
     var rafId = null;
+
+    /* Cute Pippa & Zoey caricature sprites for the falling animation */
+    var dogSources = (CFG.pets && CFG.pets.caricatures) || {
+      cream: "assets/caricature/dog-cream.svg",
+      apricot: "assets/caricature/dog-apricot.svg"
+    };
+    var dogSprites = {};
+    Object.keys(dogSources).forEach(function (key) {
+      var sprite = new Image();
+      sprite.decoding = "async";
+      sprite.onload = function () { dogSprites[key] = sprite; };
+      sprite.src = dogSources[key];
+    });
 
     function resize() {
       var dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -259,24 +285,26 @@
 
     function makeParticle(randomY) {
       var shape = petalShapes[Math.floor(Math.random() * petalShapes.length)];
-      var base = shape === "confetti" ? 4.5 + Math.random() * 4.5
+      var isDog = shape === "dogCream" || shape === "dogApricot";
+      var base = isDog ? 13 + Math.random() * 7
+        : shape === "confetti" ? 4.5 + Math.random() * 4.5
         : shape === "sparkle" ? 3.5 + Math.random() * 3.5
         : shape === "heart" ? 4 + Math.random() * 4
         : 5 + Math.random() * 6.5;
       return {
         shape: shape,
         x: Math.random() * width,
-        y: randomY ? Math.random() * height : -30,
+        y: randomY ? Math.random() * height : -36,
         size: base,
-        speedY: 0.22 + Math.random() * 0.5 + (base > 8 ? 0.12 : 0),
+        speedY: isDog ? 0.2 + Math.random() * 0.32 : 0.22 + Math.random() * 0.5 + (base > 8 ? 0.12 : 0),
         speedX: -0.22 + Math.random() * 0.44,
         sway: Math.random() * Math.PI * 2,
         swaySpeed: 0.006 + Math.random() * 0.011,
-        swayAmp: 0.35 + Math.random() * 0.75,
-        rot: Math.random() * Math.PI * 2,
-        rotSpeed: (Math.random() - 0.5) * (shape === "confetti" ? 0.035 : 0.016),
+        swayAmp: isDog ? 0.45 + Math.random() * 0.65 : 0.35 + Math.random() * 0.75,
+        rot: isDog ? (Math.random() - 0.5) * 0.55 : Math.random() * Math.PI * 2,
+        rotSpeed: isDog ? (Math.random() - 0.5) * 0.006 : (Math.random() - 0.5) * (shape === "confetti" ? 0.035 : 0.016),
         color: petalColors[Math.floor(Math.random() * petalColors.length)],
-        alpha: 0.5 + Math.random() * 0.38
+        alpha: isDog ? 0.84 + Math.random() * 0.14 : 0.5 + Math.random() * 0.38
       };
     }
 
@@ -293,6 +321,15 @@
       ctx.translate(p.x, p.y);
       ctx.rotate(p.rot);
       ctx.globalAlpha = p.alpha;
+      if (p.shape === "dogCream" || p.shape === "dogApricot") {
+        var sprite = dogSprites[p.shape === "dogCream" ? "cream" : "apricot"];
+        if (sprite) {
+          var d = s * 2.25;
+          ctx.drawImage(sprite, -d / 2, -d / 2, d, d);
+        }
+        ctx.restore();
+        return;
+      }
       ctx.fillStyle = p.color;
       ctx.beginPath();
       if (p.shape === "petal") {
