@@ -2611,3 +2611,51 @@ body {
     margin-top: 2.2rem;
   }
 }
+
+
+/* Background music toggle + hidden YouTube player */
+.bg-music {
+  position: fixed;
+  left: 0;
+  bottom: 0;
+  width: 1px;
+  height: 1px;
+  border: 0;
+  opacity: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: -1;
+}
+.music-toggle {
+  position: fixed;
+  right: clamp(1rem, 3vw, 1.5rem);
+  bottom: calc(clamp(1rem, 3vw, 1.5rem) + env(safe-area-inset-bottom, 0px));
+  z-index: 90;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(212, 175, 106, 0.62);
+  background: rgba(5, 24, 19, 0.86);
+  color: var(--gold-light);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 10px 24px -12px rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(6px);
+  transition: background 0.2s ease, transform 0.2s ease, opacity 0.2s ease;
+}
+.music-toggle:hover,
+.music-toggle:focus-visible {
+  background: rgba(18, 66, 52, 0.95);
+  transform: translateY(-2px);
+  outline: none;
+}
+.music-toggle:focus-visible {
+  box-shadow: 0 0 0 3px rgba(212, 175, 106, 0.35);
+}
+.music-toggle svg { width: 21px; height: 21px; display: block; }
+.music-toggle .icon-muted { display: none; }
+.music-toggle.is-muted { color: var(--cream-soft); opacity: 0.82; }
+.music-toggle.is-muted .icon-music { display: none; }
+.music-toggle.is-muted .icon-muted { display: block; }

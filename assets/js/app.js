@@ -220,6 +220,7 @@
     if (opened) return;
     opened = true;
     body.classList.add("is-opening");
+    try { document.dispatchEvent(new Event("wedding:open")); } catch (e) {}
 
     var finish = function () {
       if (letter) letter.hidden = false;

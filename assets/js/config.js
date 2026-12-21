@@ -17,6 +17,14 @@ window.WEDDING_CONFIG = {
   /* Wedding hashtag shown in the footer */
   hashtag: "#NotAbadChoiceForKrea",
 
+  /* Background music — official YouTube audio, starts 5s before first verse (~0:31.8) */
+  music: {
+    enabled: true,
+    youtubeId: "rbaoKL1Ei0c",
+    startAt: 26.8,
+    volume: 38
+  },
+
   /* The couple's dogs — Pippa the terrier & Zoey the shih tzu (cute caricatures used in the falling animation) */
   pets: {
     names: "Pippa & Zoey",
