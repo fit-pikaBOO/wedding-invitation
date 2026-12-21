@@ -50,9 +50,9 @@ window.WEDDING_CONFIG = {
     imageSrcset: "assets/caricature/lemuria-800.webp 800w, assets/caricature/lemuria-1200.webp 1200w",
     imageWidth: 1200,
     imageHeight: 800,
-    imageEyebrow: "Find us at Lemuria",
-    imageCaption: "A little caricature of our Tuscan-style garden hideaway in Horseshoe Village — fountain, string lights and all.",
-    imageAlt: "Cute caricature illustration of Lemuria Fine Dining: a cream Tuscan-style villa with terracotta roofs, warm glowing windows, string lights, a garden fountain, a cafe table with champagne glasses, and the couple's two little dogs by the stone path."
+    imageEyebrow: "Find us at Fleur De Lis · Lemuria",
+    imageCaption: "A little caricature of our reception hall, Fleur De Lis at Lemuria — cream arches, warm lanterns, long tables and a ceiling full of garden greenery.",
+    imageAlt: "Cute caricature illustration of Fleur De Lis at Lemuria: a cream-paneled hall with a black coffered ceiling full of greenery, warm lanterns and chandelier, two long tables with white tablecloths, an ornate round mirror with lamps, a black piano, a white sofa, an arched alcove with a screen showing Paris, terracotta tile floor, and two little dogs by the front."
   },
 
   dressCode: {
