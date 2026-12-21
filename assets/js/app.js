@@ -231,7 +231,7 @@
 
     var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce) finish();
-    else window.setTimeout(finish, 1050);
+    else window.setTimeout(finish, 1650);
   }
 
   if (seal) seal.addEventListener("click", function (e) {
