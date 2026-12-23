@@ -47,7 +47,7 @@ window.WEDDING_CONFIG = {
     ["Marilyn Parinas", "Bill Parinas"],
     ["Alma Alvarez", "Aries Alvarez"],
     ["Belinda de Torres", "Wilfredo de Torres"],
-    ["Lorna Concio", "Eduardo Elca", "Filipinas Bonagua"]
+    ["Lorna Concio", "Edgardo Elca", "Filipinas Bonagua"]
   ],
 
   /* Falling decorative florals */
